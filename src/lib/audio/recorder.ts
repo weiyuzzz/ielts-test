@@ -36,10 +36,23 @@ export async function requestMicPermission(deviceId?: string): Promise<void> {
 export async function openStream(deviceId?: string): Promise<MediaStream> {
   if (typeof window !== "undefined" && !window.isSecureContext) throw new RecorderError("insecure", "Recording needs HTTPS or localhost.");
   if (!navigator.mediaDevices?.getUserMedia) throw new RecorderError("unsupported", "This browser does not support microphone recording.");
+  const ask = (id?: string) => navigator.mediaDevices.getUserMedia({
+    audio: { deviceId: id ? { exact: id } : undefined, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
   try {
-    return await navigator.mediaDevices.getUserMedia({
-      audio: { deviceId: deviceId ? { exact: deviceId } : undefined, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    });
+    if (deviceId) {
+      try {
+        return await ask(deviceId);
+      } catch (e) {
+        const name = (e as DOMException).name;
+        // A previously selected device id can go stale (permission reset, device
+        // replug, Safari rotating ids). Retry with the system default before
+        // telling the candidate they have no microphone. A real permission
+        // denial is never retried — that needs a settings change, not a fallback.
+        if (name !== "OverconstrainedError" && name !== "NotFoundError") throw e;
+      }
+    }
+    return await ask();
   } catch (e) {
     const name = (e as DOMException).name;
     if (name === "NotAllowedError" || name === "SecurityError") throw new RecorderError("permission_denied", "Microphone permission was denied. Allow microphone access in your browser settings.");

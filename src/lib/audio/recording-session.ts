@@ -80,10 +80,22 @@ export function browserRecordingEnv(): RecordingEnvironment {
     async openStream(deviceId) {
       if (typeof window !== "undefined" && !window.isSecureContext) throw new RecorderError("insecure", "Recording needs HTTPS or localhost.");
       if (!navigator.mediaDevices?.getUserMedia) throw new RecorderError("unsupported", "This browser does not support microphone recording.");
+      const ask = (id?: string) => navigator.mediaDevices.getUserMedia({
+        audio: { deviceId: id ? { exact: id } : undefined, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
       try {
-        return await navigator.mediaDevices.getUserMedia({
-          audio: { deviceId: deviceId ? { exact: deviceId } : undefined, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        });
+        if (deviceId) {
+          try {
+            return await ask(deviceId);
+          } catch (e) {
+            const name = (e as DOMException).name;
+            // Stale cached device id (permission reset / device replug / Safari
+            // rotating ids) — fall back to the system default instead of
+            // reporting "no microphone". Permission denials are not retried.
+            if (name !== "OverconstrainedError" && name !== "NotFoundError") throw e;
+          }
+        }
+        return await ask();
       } catch (e) {
         const name = (e as DOMException).name;
         if (name === "NotAllowedError" || name === "SecurityError") throw new RecorderError("permission_denied", "Microphone permission was denied. Allow microphone access in your browser settings.");
