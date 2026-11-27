@@ -249,6 +249,9 @@ export function ExamRunner({ sessionId, voice, gender, modelId, digitalHuman3d, 
   const partExpired = useRef<number | null>(null);
   const phaseRef = useRef<Phase>("loading");
   phaseRef.current = phase;
+  /** Mirrors `canEarly` for the global key handler (registered once). */
+  const canEarlyRef = useRef(false);
+  useEffect(() => { canEarlyRef.current = canEarly; }, [canEarly]);
   const cfgRef = useRef<SpeakingExamConfig | null>(null);
 
   const load = useCallback(async (): Promise<SessionView> => {
@@ -359,6 +362,39 @@ export function ExamRunner({ sessionId, voice, gender, modelId, digitalHuman3d, 
 
   const waitUser = () => new Promise<string>((res) => { userAction.current = res; });
   const act = (v: string) => { const f = userAction.current; userAction.current = null; f?.(v); };
+
+  /**
+   * Space is the keyboard twin of the primary on-screen button, so a candidate
+   * can keep their hands off the mouse:
+   *   prep / recording → finish the answer early (only once the button unlocks,
+   *                      i.e. the same `canEarly` gate as the button)
+   *   review           → submit the recording
+   * Text fields, selects and contenteditable keep native space behaviour, and
+   * a focused button is blurred first so the browser does not also fire its
+   * own click on key-up (which would submit twice).
+   */
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.code !== "Space" && e.key !== " ") || e.repeat) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      const p = phaseRef.current;
+      if (p !== "prep" && p !== "recording" && p !== "review") return;
+      if (p !== "review" && !canEarlyRef.current) return;
+      e.preventDefault();
+      if (t?.tagName === "BUTTON") t.blur();
+      if (p === "review") {
+        const f = userAction.current;
+        userAction.current = null;
+        f?.("submit");
+      } else {
+        cdResolve.current?.("early");
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   function countdown(seconds: number, earlyAfter: number, signal: AbortSignal, graceSeconds = 0): Promise<CountdownResult> {
     return new Promise((resolve) => {
@@ -1314,6 +1350,7 @@ export function ExamRunner({ sessionId, voice, gender, modelId, digitalHuman3d, 
                     )}
                     <button disabled={!canEarly} onClick={() => cdResolve.current?.("early")} className={`rounded-lg px-5 py-2 text-sm font-medium text-white disabled:opacity-30 ${inOvertime ? "bg-red-600" : "bg-zinc-900"}`}>
                       {phase === "prep" ? "Start speaking now" : inOvertime ? "Finish now" : step.part === 2 ? "Finish answer" : "Next question"}
+                      <span className="ml-2 hidden rounded border border-white/30 px-1.5 py-0.5 text-[10px] font-normal opacity-70 sm:inline">Space</span>
                     </button>
                   </div>
                   {phase === "recording" && !canEarly && !untimed && (
@@ -1334,7 +1371,7 @@ export function ExamRunner({ sessionId, voice, gender, modelId, digitalHuman3d, 
                   {review.transcript && <p className="mt-3 text-sm text-zinc-600"><span className="text-xs uppercase tracking-wide text-zinc-400">Recognised: </span>{review.transcript}</p>}
                   <div className="mt-4 flex gap-3">
                     <button onClick={() => act("rerecord")} className="rounded-lg border border-zinc-200 px-4 py-2 text-sm">Re-record</button>
-                    <button onClick={() => act("submit")} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white">Submit answer</button>
+                    <button onClick={() => act("submit")} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white">Submit answer<span className="ml-2 hidden rounded border border-white/30 px-1.5 py-0.5 text-[10px] font-normal opacity-70 sm:inline">Space</span></button>
                   </div>
                 </div>
               )}
