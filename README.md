@@ -90,7 +90,7 @@ curl -sS --noproxy '*' http://localhost:8880/health        # {"status":"healthy"
 
 ### 考试流程
 
-完整模考严格遵循 IELTS Speaking 规范（Part 1 预算延长 1 分钟用于练习）：
+完整模考遵循 IELTS Speaking 规范，但 Part 1 预算有意延长 1 分钟（官方上限 5 分钟 / 300 秒，本应用 360 秒，见 Issue #30）：
 
 | 部分 | 时长 | 内容 |
 |---|---|---|
@@ -105,7 +105,7 @@ curl -sS --noproxy '*' http://localhost:8880/health        # {"status":"healthy"
 
 ### 题库
 
-- 内置大陆当季题库（Part 1 213 题 / 33 主题、Part 2 58 卡、Part 3 280 题），首次打开 `/admin` 自动导入；`/admin` 可导入新季度 JSON 并切换启用。
+- 内置大陆当季题库（Part 1 213 题 / 33 主题、Part 2 58 卡、Part 3 301 题），首次打开 `/admin` 自动导入；`/admin` 可导入新季度 JSON 并切换启用。
 - 考试严格从**启用题库**抽题，不跨季混题；题库对账见 [`docs/bank-audit.md`](./docs/bank-audit.md)。
 
 ### 数字考官与语音

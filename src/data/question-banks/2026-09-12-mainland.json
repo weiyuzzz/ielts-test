@@ -1547,7 +1547,7 @@
   },
   {
    "key": "p2-574598ec",
-   "name": "喜欢的城市自然之地",
+   "name": "A natural place in your city",
    "nameZh": "喜欢的城市自然之地",
    "type": "new",
    "category": "part23",
@@ -1632,7 +1632,7 @@
   },
   {
    "key": "p2-3d82d62f",
-   "name": "喜欢的公共建筑",
+   "name": "A public building you enjoy visiting",
    "nameZh": "喜欢的公共建筑",
    "type": "new",
    "category": "part23",
@@ -1640,7 +1640,7 @@
    "part1": [],
    "part2": [
     {
-     "text": "Describe a pubilc building you enjoy visiting(e.g. a library, a shopping mall,etc)",
+     "text": "Describe a public building you enjoy visiting(e.g. a library, a shopping mall,etc)",
      "cuePoints": [
       "Where it is",
       "How you knew it",
@@ -1651,11 +1651,11 @@
    ],
    "part3": [
     {
-     "text": "Do you think all old buildings should be demolished ?",
+     "text": "Do you think all old buildings should be demolished?",
      "textZh": "你认为所有老建筑都应该被拆除吗？"
     },
     {
-     "text": "Do you think old buildings are valuable ?",
+     "text": "Do you think old buildings are valuable?",
      "textZh": "你认为老建筑有价值吗？"
     },
     {
@@ -1762,7 +1762,7 @@
   },
   {
    "key": "p2-9aa854ae",
-   "name": "帮别人提升健康",
+   "name": "Helping someone improve their health",
    "nameZh": "帮别人提升健康",
    "type": "new",
    "category": "part23",
@@ -1781,7 +1781,7 @@
    ],
    "part3": [
     {
-     "text": "Which group pays more attention to health , young people or old people ?",
+     "text": "Which group pays more attention to health, young people or old people?",
      "textZh": "哪个群体更关注健康，年轻人还是老年人？"
     },
     {
@@ -1800,7 +1800,7 @@
   },
   {
    "key": "p2-3d02f6ff",
-   "name": "读起来开心的书",
+   "name": "A book that made you happy",
    "nameZh": "读起来开心的书",
    "type": "new",
    "category": "part23",
@@ -1827,7 +1827,7 @@
      "textZh": "你认为人们应该在看电影之前先读原著吗？"
     },
     {
-     "text": "Are success books useful to everyone ?",
+     "text": "Are success books useful to everyone?",
      "textZh": "成功学书籍对每个人都有用吗？"
     },
     {
@@ -1857,23 +1857,23 @@
    ],
    "part3": [
     {
-     "text": "Should people be very kind when they help others ?",
+     "text": "Should people be very kind when they help others?",
      "textZh": "人们帮助别人时，应该表现得非常友善吗？"
     },
     {
-     "text": "Should children be taught to be kind to others ?",
+     "text": "Should children be taught to be kind to others?",
      "textZh": "应该教育孩子友善待人吗？"
     },
     {
-     "text": "Should parents help their kids with their homework ?",
+     "text": "Should parents help their kids with their homework?",
      "textZh": "父母应该帮助孩子做家庭作业吗？"
     },
     {
-     "text": "What kind of advice should parents give to their children ?",
+     "text": "What kind of advice should parents give to their children?",
      "textZh": "父母应该给孩子哪些方面的建议？"
     },
     {
-     "text": "Can kids provide any help to parents ?",
+     "text": "Can kids provide any help to parents?",
      "textZh": "孩子能为父母提供帮助吗？"
     }
    ]
@@ -1899,34 +1899,34 @@
    ],
    "part3": [
     {
-     "text": "Do people’s movie preferences change as they get older ?",
+     "text": "Do people’s movie preferences change as they get older?",
      "textZh": "人们对电影的偏好会随着年龄增长而改变吗？"
     },
     {
-     "text": "Should documentary films be completely truthful ?",
+     "text": "Should documentary films be completely truthful?",
      "textZh": "纪录片应该完全真实吗？"
     },
     {
-     "text": "Can movies help people better understand the cultural background of a country ?",
+     "text": "Can movies help people better understand the cultural background of a country?",
      "textZh": "电影能帮助人们更好地理解一个国家的文化背景吗？"
     },
     {
-     "text": "Are movies more likely to help people become more creative than books ?",
+     "text": "Are movies more likely to help people become more creative than books?",
      "textZh": "电影比书籍更能帮助人们变得更有创造力吗？"
     },
     {
-     "text": "What are the differences between watching movies at home and in a cinema ?",
+     "text": "What are the differences between watching movies at home and in a cinema?",
      "textZh": "在家看电影和在电影院看电影有什么区别？"
     },
     {
-     "text": "What kinds of movies are the most popular in China ?",
+     "text": "What kinds of movies are the most popular in China?",
      "textZh": "在中国，哪些类型的电影最受欢迎？"
     }
    ]
   },
   {
    "key": "p2-37eec66e",
-   "name": "听不感兴趣的话",
+   "name": "Listening to something uninteresting",
    "nameZh": "听不感兴趣的话",
    "type": "new",
    "category": "part23",
@@ -2010,7 +2010,7 @@
   },
   {
    "key": "p2-e17f4f2d",
-   "name": "改变重要想法",
+   "name": "Changing an important opinion",
    "nameZh": "改变重要想法",
    "type": "retained",
    "category": "part23",
@@ -2029,15 +2029,15 @@
    ],
    "part3": [
     {
-     "text": "When do most children begin to have their own opinions ?",
+     "text": "When do most children begin to have their own opinions?",
      "textZh": "大多数孩子什么时候开始有自己的想法？"
     },
     {
-     "text": "Do children communicate more with teachers or with parents ?",
+     "text": "Do children communicate more with teachers or with parents?",
      "textZh": "孩子与老师还是与父母交流更多？"
     },
     {
-     "text": "Who do young people like to share opinions with ?",
+     "text": "Who do young people like to share opinions with?",
      "textZh": "年轻人喜欢和谁分享意见？"
     },
     {
@@ -2340,19 +2340,19 @@
    ],
    "part3": [
     {
-     "text": "How does technology affect the law ?",
+     "text": "How does technology affect the law?",
      "textZh": "科技如何影响法律？"
     },
     {
-     "text": "What kinds of rules do schools in China have ?",
+     "text": "What kinds of rules do schools in China have?",
      "textZh": "中国学校有哪些规则？"
     },
     {
-     "text": "Will there be a law that is universally accepted ?",
+     "text": "Will there be a law that is universally accepted?",
      "textZh": "会有一部被普遍接受的法律吗？"
     },
     {
-     "text": "What environmental laws does your country already have ?",
+     "text": "What environmental laws does your country already have?",
      "textZh": "你们国家已经有哪些环境法律？"
     }
    ]
@@ -2378,11 +2378,11 @@
    ],
    "part3": [
     {
-     "text": "What kinds of rules do schools in China have ?",
+     "text": "What kinds of rules do schools in China have?",
      "textZh": "中国学校有哪些规则？"
     },
     {
-     "text": "Do you think school rules are important ?",
+     "text": "Do you think school rules are important?",
      "textZh": "你认为校规重要吗？"
     },
     {
@@ -2390,15 +2390,15 @@
      "textZh": "孩子们对校规不满意吗？"
     },
     {
-     "text": "How can parents and teachers help children understand and follow rules ?",
+     "text": "How can parents and teachers help children understand and follow rules?",
      "textZh": "父母和老师如何帮助孩子理解和遵守规则？"
     },
     {
-     "text": "What are the rules people should obey at work ?",
+     "text": "What are the rules people should obey at work?",
      "textZh": "人们在工作中应该遵守哪些规则？"
     },
     {
-     "text": "What is the purpose of punishment ?",
+     "text": "What is the purpose of punishment?",
      "textZh": "惩罚的目的是什么？"
     }
    ]
@@ -2451,7 +2451,7 @@
   },
   {
    "key": "p2-8410a60e",
-   "name": "不会用的科技产品",
+   "name": "A piece of technology you couldn't use",
    "nameZh": "不会用的科技产品",
    "type": "new",
    "category": "part23",
@@ -2459,7 +2459,7 @@
    "part1": [],
    "part2": [
     {
-     "text": "Describe a piece of technology that you didn't know how to use(e.g. a computer,a smartphone,etc.)",
+     "text": "Describe a piece of technology that you didn't know how to use (e.g. a computer,a smartphone,etc.)",
      "cuePoints": [
       "What it was",
       "Why you didn't know how to use it",
@@ -2508,23 +2508,23 @@
    ],
    "part3": [
     {
-     "text": "What are the advantages and disadvantages of AI ?",
+     "text": "What are the advantages and disadvantages of AI?",
      "textZh": "人工智能的优缺点是什么？"
     },
     {
-     "text": "Do you think people today should learn about AI technology ?",
+     "text": "Do you think people today should learn about AI technology?",
      "textZh": "你认为现在的人应该学习人工智能技术吗？"
     },
     {
-     "text": "Should children learn to use AI ?",
+     "text": "Should children learn to use AI?",
      "textZh": "孩子应该学习使用AI吗？"
     },
     {
-     "text": "Do you think students are overly reliant on AI ?",
+     "text": "Do you think students are overly reliant on AI?",
      "textZh": "你认为学生过度依赖AI吗？"
     },
     {
-     "text": "What can teachers do to stop students relying too much on AI ?",
+     "text": "What can teachers do to stop students relying too much on AI?",
      "textZh": "老师可以做什么来阻止学生过度依赖AI？"
     }
    ]
@@ -2554,23 +2554,23 @@
      "textZh": "在什么情况下人们会花很长时间回复别人的消息？"
     },
     {
-     "text": "In what situations do people not respond to messages right away ?",
+     "text": "In what situations do people not respond to messages right away?",
      "textZh": "在什么情况下人们不会立即回复消息？"
     },
     {
-     "text": "What would you do if you haven’t received a reply after sending out a message ?",
+     "text": "What would you do if you haven’t received a reply after sending out a message?",
      "textZh": "如果你发出消息后没有收到回复你会怎么做？"
     },
     {
-     "text": "Why do some people prefer sending a message instead of making a call ?",
+     "text": "Why do some people prefer sending a message instead of making a call?",
      "textZh": "为什么有些人更喜欢发消息而不是打电话？"
     },
     {
-     "text": "How do you show your respect in your messages ?",
+     "text": "How do you show your respect in your messages?",
      "textZh": "你如何在消息中表达尊重？"
     },
     {
-     "text": "Why do some people feel angry when others don't reply to their messages ?",
+     "text": "Why do some people feel angry when others don't reply to their messages?",
      "textZh": "为什么有些人在别人不回复他们的消息时会生气？"
     }
    ]
@@ -2596,7 +2596,7 @@
    ],
    "part3": [
     {
-     "text": "Is it good to arrive early in any situation ?",
+     "text": "Is it good to arrive early in any situation?",
      "textZh": "在任何情况下提前到达都好吗？"
     },
     {
@@ -2616,7 +2616,7 @@
      "textZh": "为什么有些人喜欢熬夜？"
     },
     {
-     "text": "What kind of people like getting up early ?",
+     "text": "What kind of people like getting up early?",
      "textZh": "什么样的人喜欢早起？"
     }
    ]
@@ -2704,11 +2704,11 @@
      "textZh": "年轻人和老年人喜欢看的视频有什么区别？"
     },
     {
-     "text": "Are there any differences between the videos that young men and young women like to watch ?",
+     "text": "Are there any differences between the videos that young men and young women like to watch?",
      "textZh": "年轻男性和年轻女性喜欢看的视频有什么区别？"
     },
     {
-     "text": "What makes a video go viral online ?",
+     "text": "What makes a video go viral online?",
      "textZh": "是什么让一个视频在网上走红？"
     }
    ]
@@ -2856,19 +2856,19 @@
    ],
    "part3": [
     {
-     "text": "Why are there special foods on special occasions or events ?",
+     "text": "Why are there special foods on special occasions or events?",
      "textZh": "为什么特殊场合或活动上会有特别的食物？"
     },
     {
-     "text": "What are the differences between everyday food and festival food ?",
+     "text": "What are the differences between everyday food and festival food?",
      "textZh": "日常食物和节日食物有什么区别？"
     },
     {
-     "text": "Are there any differences between the food people eat today and the food people ate in the past ?",
+     "text": "Are there any differences between the food people eat today and the food people ate in the past?",
      "textZh": "现代人吃的食物和过去人们吃的食物有什么区别？"
     },
     {
-     "text": "Do people today prefer eating at home or in a restaurant ?",
+     "text": "Do people today prefer eating at home or in a restaurant?",
      "textZh": "现代人更喜欢在家吃饭还是去餐厅吃饭？"
     }
    ]
@@ -2944,7 +2944,7 @@
      "textZh": "创办公司容易吗？"
     },
     {
-     "text": "Does money equal success ?",
+     "text": "Does money equal success?",
      "textZh": "金钱等同于成功吗 ？"
     },
     {
@@ -3078,7 +3078,7 @@
      "textZh": "为什么有些学生在学校很受欢迎？"
     },
     {
-     "text": "Which group pays more attention to health , young people or old people ?",
+     "text": "Which group pays more attention to health, young people or old people?",
      "textZh": "哪个群体更关注健康，年轻人还是老年人？"
     }
    ]
@@ -3150,11 +3150,11 @@
    ],
    "part3": [
     {
-     "text": "Some people don't mind others walking into their shot when they're taking photos.What do you think ?",
+     "text": "Some people don't mind others walking into their shot when they're taking photos.What do you think?",
      "textZh": "有些人不介意别人走进他们的拍照画面。你怎么看？"
     },
     {
-     "text": "What are the downsides of constantly taking photos while traveling ?",
+     "text": "What are the downsides of constantly taking photos while traveling?",
      "textZh": "旅行时不停拍照有什么坏处？"
     },
     {
@@ -3334,7 +3334,7 @@
      "textZh": "有艺术感的建筑能对社会产生什么影响？"
     },
     {
-     "text": "Do children these days still like doing arts and ?",
+     "text": "Do children these days still like doing arts and?",
      "textZh": "现在的孩子还喜欢做手工艺术吗？"
     },
     {
@@ -3384,18 +3384,18 @@
      "textZh": "成年人和孩子的学习方式有什么区别？"
     },
     {
-     "text": "What are the differences between learning in a group and learning by yourself ?",
+     "text": "What are the differences between learning in a group and learning by yourself?",
      "textZh": "小组学习和独自学习有什么区别？"
     },
     {
-     "text": "What skills should children learn before they go to school ?",
+     "text": "What skills should children learn before they go to school?",
      "textZh": "孩子在上学前应该学会哪些技能？"
     }
    ]
   },
   {
    "key": "p2-38957a5c",
-   "name": "有创造力的朋友",
+   "name": "A creative friend",
    "nameZh": "有创造力的朋友",
    "type": "new",
    "category": "part23",
@@ -3525,7 +3525,7 @@
   },
   {
    "key": "p2-e4442e44",
-   "name": "拥有健康习惯和作息的人",
+   "name": "A person with healthy habits",
    "nameZh": "拥有健康习惯和作息的人",
    "type": "new",
    "category": "part23",
