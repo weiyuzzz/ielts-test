@@ -6,7 +6,7 @@ export function proxy(req: NextRequest) {
   // make it visible to server components in this same request
   req.cookies.set("ielts_uid", id);
   const res = NextResponse.next({ request: { headers: req.headers } });
-  res.cookies.set("ielts_uid", id, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
+  res.cookies.set("ielts_uid", id, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365, secure: process.env.NODE_ENV === "production" });
   return res;
 }
 

@@ -49,8 +49,10 @@ export interface SpeakingExamConfig {
     /** Allow the LLM to ask follow-ups on substantive answers too (practice mode only) */
     llmFollowUpsOnSubstantive: boolean;
   };
-  /** Whole test 11–14 minutes; used for the on-screen time budget. */
-  totalBudgetSeconds: number;
+  /** Whole-test budget is derived, never stored: it is the sum of the enabled
+   * part budgets (see exam-service.ts). A hand-written total drifted out of
+   * sync with the parts (840 vs 900) and nothing ever read it, so the field
+   * was deleted (audit #29) instead of kept as a second source of truth. */
   /**
    * Self-selected practice (the topic picker in the learning library) runs
    * untimed: no per-part clock, no answer/prep countdown and no auto-advance.
@@ -84,7 +86,6 @@ const BASE: Omit<SpeakingExamConfig, "mode"> = {
     shortAnswerWords: 25,
     llmFollowUpsOnSubstantive: true,
   },
-  totalBudgetSeconds: 840,
   minFinishSeconds: 5,
   noResponseMs: 1500,
   maxRepeatsPerQuestion: 1,
