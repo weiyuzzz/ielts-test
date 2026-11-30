@@ -3,12 +3,31 @@ import { publicAiConfig, writeAiConfig, type AiConfigPatch } from "@/lib/server/
 
 export const dynamic = "force-dynamic";
 
-/** When ADMIN_TOKEN is set, writes require the matching x-admin-token header. */
+/**
+ * Write operations require ADMIN_TOKEN — except on loopback (local dev).
+ * When ADMIN_TOKEN is unset and the request is NOT from localhost, writes are
+ * refused: previously any host could rewrite the AI config (including API keys
+ * and base URLs) when the token was unset. The bypass is loopback-only, not
+ * "any host without a token".
+ */
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+function isLoopbackRequest(req: Request): boolean {
+  try {
+    return LOOPBACK_HOSTS.has(new URL(req.url).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 function assertAdmin(req: Request, write = false) {
   if (!write) return;
   const expected = process.env.ADMIN_TOKEN;
-  if (!expected) return; // local development mode
-  if (req.headers.get("x-admin-token") !== expected) throw new HttpError(401, "Admin token required", "admin_unauthorized");
+  if (expected) {
+    if (req.headers.get("x-admin-token") !== expected) throw new HttpError(401, "Admin token required", "admin_unauthorized");
+    return;
+  }
+  if (!isLoopbackRequest(req)) throw new HttpError(401, "Admin token required", "admin_unauthorized");
 }
 
 /** GET → current AI provider config (API keys masked). */

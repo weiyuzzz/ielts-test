@@ -297,10 +297,9 @@ export async function createCustomSession(user: User, mode: SpeakingMode, select
   const snapshot: SpeakingExamConfig = structuredClone(config);
   snapshot.part2.budgetSeconds = config.part2.budgetSeconds * Math.max(1, picks[2].length);
   snapshot.part3.budgetSeconds = config.part3.budgetSeconds * Math.max(1, picks[3].length);
-  snapshot.totalBudgetSeconds =
-    (config.part1.enabled ? snapshot.part1.budgetSeconds : 0) +
-    (config.part2.enabled ? snapshot.part2.budgetSeconds : 0) +
-    (config.part3.enabled ? snapshot.part3.budgetSeconds : 0);
+  // No whole-test total is stored: it is always the sum of the enabled part
+  // budgets (audit #29 deleted the hand-written totalBudgetSeconds, 840,
+  // which disagreed with the parts' 360+240+300=900 and was never read).
   // Self-selected practice is untimed by design: freeze this into the snapshot
   // so the runner drops every per-part / per-answer / whole-test clock. The
   // formal mock (createSession) never sets it, so its timing is untouched.
