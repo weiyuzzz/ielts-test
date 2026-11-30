@@ -73,8 +73,11 @@ export interface SpeakingExamConfig {
 const BASE: Omit<SpeakingExamConfig, "mode"> = {
   // Simon / IELTS Speaking test format: Part 1 4–5 min (10–11 questions over 3
   // topics), Part 2 3–4 min (1 min prep + 2 min talk), Part 3 4–5 min (3–6 questions).
-  // `budgetSeconds` is the UPPER bound of each part's official range: when it runs
-  // out the examiner moves to the next part (the real test is strictly timed).
+  // `budgetSeconds` is the UPPER bound of each part's official range, EXCEPT
+  // Part 1: 360s is a deliberate 1-minute extension over the official 300s
+  // maximum (decision 2026-11-30, Issue #30 — keep 360s for practice comfort).
+  // When a part's budget runs out the examiner moves to the next part (the
+  // real test is strictly timed).
   part1: { enabled: true, seasonalTopics: 2, evergreenQuestions: 3, questionsPerTopic: 4, answerSeconds: 30, budgetSeconds: 360 },
   part2: { enabled: true, prepSeconds: 60, answerSeconds: 120, budgetSeconds: 240 },
   part3: {
