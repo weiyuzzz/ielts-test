@@ -10,7 +10,7 @@
 - 引擎：[remsky/Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)（本仓库口型系统依赖其
   `/dev/phonemize` 与 `/dev/captioned_speech` 词级时间戳端点——**这是 OpenAI
   `/audio/speech` 的超集**，纯 OpenAI 兼容服务无法提供词级口型锚定）。
-- 固定监听 **0.0.0.0:8880**，健康检查 `GET /health`。
+- 默认只监听 **127.0.0.1:8880**（引擎无鉴权，不得暴露给局域网）；只有局域网内其他机器确实需要访问时，才显式改绑 `0.0.0.0`。健康检查 `GET /health`。
 - App 通过 `TTS_BASE_URL` 指向它，URL 结尾带不带 `/v1` 均可（代码自动剥离）。
 
 ## 2. 设备选择（GPU 优先，自动回退）

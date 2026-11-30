@@ -1,4 +1,4 @@
-import { getCurrentUser, errorResponse } from "@/lib/server/user";
+import { getCurrentUser, errorResponse, HttpError } from "@/lib/server/user";
 import { managedServices, probeServiceHealth, restartManagedService } from "@/lib/server/managed-services";
 import type { ServiceRestartResponse } from "@/lib/diagnostics/types";
 
@@ -34,6 +34,15 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    // Restarting a managed service is a destructive, operator-only action.
+    // When ADMIN_TOKEN is configured, the matching x-admin-token header is
+    // required in addition to the session cookie (same rule as the admin
+    // write APIs). When no token is configured, the session check below is
+    // the only gate — set ADMIN_TOKEN on any non-localhost deployment.
+    const expected = process.env.ADMIN_TOKEN;
+    if (expected && req.headers.get("x-admin-token") !== expected) {
+      throw new HttpError(401, "Admin token required", "admin_unauthorized");
+    }
     const user = await getCurrentUser();
     if (!user) return Response.json({ error: "No session cookie. Reload the page." }, { status: 401 });
     const body = (await req.json().catch(() => ({}))) as { id?: string };

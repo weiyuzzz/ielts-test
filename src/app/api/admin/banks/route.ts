@@ -4,12 +4,31 @@ import { ensureSeed } from "@/lib/server/seed";
 
 export const dynamic = "force-dynamic";
 
-/** When ADMIN_TOKEN is set, write operations require the matching x-admin-token header. */
+/**
+ * Write operations require ADMIN_TOKEN — except on loopback (local dev).
+ * When ADMIN_TOKEN is unset and the request is NOT from localhost, writes are
+ * refused: previously any host could import/activate banks when the token was
+ * unset, because .env.example shipped it commented out. The bypass is
+ * loopback-only, not "any host without a token".
+ */
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+function isLoopbackRequest(req: Request): boolean {
+  try {
+    return LOOPBACK_HOSTS.has(new URL(req.url).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 function assertAdmin(req: Request, write = false) {
   if (!write) return;
   const expected = process.env.ADMIN_TOKEN;
-  if (!expected) return; // local development mode
-  if (req.headers.get("x-admin-token") !== expected) throw new HttpError(401, "Admin token required", "admin_unauthorized");
+  if (expected) {
+    if (req.headers.get("x-admin-token") !== expected) throw new HttpError(401, "Admin token required", "admin_unauthorized");
+    return;
+  }
+  if (!isLoopbackRequest(req)) throw new HttpError(401, "Admin token required", "admin_unauthorized");
 }
 
 function onError(e: unknown) {

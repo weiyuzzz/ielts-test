@@ -1,13 +1,18 @@
-// Start the local Kokoro-FastAPI TTS engine on 0.0.0.0:8880 (GPU if available).
-// Models and venv are already installed under D:\tts\Kokoro-FastAPI; this just
-// starts the server with the right env, without re-running pip/model download.
+// Start the local Kokoro-FastAPI TTS engine on 127.0.0.1:8880 (GPU if available).
+// Models and venv are already installed under KOKORO_ENGINE_DIR
+// (default D:\tts\Kokoro-FastAPI); this just starts the server with the right
+// env, without re-running pip/model download.
 // Keeps the process alive so the IELTS app can synthesize examiner speech.
 import { spawn } from "node:child_process";
 import path from "node:path";
 import fs from "node:fs";
 
-const ENGINE_DIR = "D:\\tts\\Kokoro-FastAPI";
+const ENGINE_DIR = process.env.KOKORO_ENGINE_DIR || "D:\\tts\\Kokoro-FastAPI";
 const VENV_DIR = path.join(ENGINE_DIR, ".venv");
+// Bind loopback by default: the engine has no auth, so it must not be
+// exposed to the LAN. Set KOKORO_HOST explicitly (e.g. 0.0.0.0) only if
+// another machine on the network genuinely needs to reach it.
+const HOST = process.env.KOKORO_HOST || "127.0.0.1";
 const PORT = 8880;
 
 if (!fs.existsSync(path.join(ENGINE_DIR, "api", "src", "main.py"))) {
@@ -32,8 +37,8 @@ const env = {
   USE_GPU: "true",
 };
 
-console.log(`[kokoro] Starting Kokoro-FastAPI on 0.0.0.0:${PORT} (GPU) ...`);
-const child = spawn(uvicorn, ["api.src.main:app", "--host", "0.0.0.0", "--port", String(PORT)], {
+console.log(`[kokoro] Starting Kokoro-FastAPI on ${HOST}:${PORT} (GPU) ...`);
+const child = spawn(uvicorn, ["api.src.main:app", "--host", HOST, "--port", String(PORT)], {
   cwd: ENGINE_DIR,
   env,
   stdio: "inherit",
