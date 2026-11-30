@@ -98,8 +98,8 @@
    "part3": []
   },
   {
-   "key": "scondary-school",
-   "name": "Scondary school",
+   "key": "secondary-school",
+   "name": "Secondary school",
    "nameZh": "中学",
    "type": "new",
    "category": "part1",
@@ -1577,6 +1577,10 @@
     {
      "text": "Do you think there should be many natural places in cities?",
      "textZh": "你认为城市里应该有很多自然场所吗？"
+    },
+    {
+     "text": "How can cities protect natural places while still growing?",
+     "textZh": "城市在不断发展的同时，如何保护自然场所？"
     }
    ]
   },
@@ -1653,6 +1657,14 @@
     {
      "text": "Do you think old buildings are valuable ?",
      "textZh": "你认为老建筑有价值吗？"
+    },
+    {
+     "text": "What makes a public building popular with local people?",
+     "textZh": "是什么让一座公共建筑受到当地人的欢迎？"
+    },
+    {
+     "text": "Should governments spend more money on public buildings such as libraries and museums?",
+     "textZh": "政府应该在图书馆和博物馆等公共建筑上投入更多资金吗？"
     }
    ]
   },
@@ -1771,6 +1783,18 @@
     {
      "text": "Which group pays more attention to health , young people or old people ?",
      "textZh": "哪个群体更关注健康，年轻人还是老年人？"
+    },
+    {
+     "text": "What can schools do to help children develop healthy habits?",
+     "textZh": "学校可以做些什么来帮助孩子养成健康习惯？"
+    },
+    {
+     "text": "Is it easy for people to stay healthy in modern life? Why or why not?",
+     "textZh": "在现代生活中保持健康容易吗？为什么？"
+    },
+    {
+     "text": "Should governments do more to encourage people to live healthily?",
+     "textZh": "政府应该采取更多措施鼓励人们健康生活吗？"
     }
    ]
   },
@@ -1805,6 +1829,10 @@
     {
      "text": "Are success books useful to everyone ?",
      "textZh": "成功学书籍对每个人都有用吗？"
+    },
+    {
+     "text": "Do you think reading for pleasure is becoming less popular among young people?",
+     "textZh": "你认为阅读消遣类书籍在年轻人中越来越不受欢迎了吗？"
     }
    ]
   },
@@ -1927,6 +1955,10 @@
     {
      "text": "What kind of topics do young people like to talk about today?",
      "textZh": "现在的年轻人喜欢聊什么话题？"
+    },
+    {
+     "text": "Do you think people today listen less carefully than people did in the past, and why?",
+     "textZh": "你认为现在的人比过去的人听得更不认真吗？为什么？"
     }
    ]
   },
@@ -2007,6 +2039,10 @@
     {
      "text": "Who do young people like to share opinions with ?",
      "textZh": "年轻人喜欢和谁分享意见？"
+    },
+    {
+     "text": "Do you think people today are more willing to change their opinions than people in the past?",
+     "textZh": "你认为现在的人比过去的人更愿意改变自己的观点吗？"
     }
    ]
   },
@@ -2432,7 +2468,24 @@
      ]
     }
    ],
-   "part3": []
+   "part3": [
+    {
+     "text": "Why do some people find new technology difficult to use?",
+     "textZh": "为什么有些人觉得新科技很难使用？"
+    },
+    {
+     "text": "Do you think older people have more difficulty with new technology than young people?",
+     "textZh": "你认为老年人使用新科技比年轻人更困难吗？"
+    },
+    {
+     "text": "Should companies make their products easier to use?",
+     "textZh": "公司应该让自己的产品更容易使用吗？"
+    },
+    {
+     "text": "Do you think technology is developing too fast for most people to keep up with?",
+     "textZh": "你认为科技发展得太快，大多数人跟不上吗？"
+    }
+   ]
   },
   {
    "key": "p2-4a0ded04",
@@ -3359,7 +3412,24 @@
      ]
     }
    ],
-   "part3": []
+   "part3": [
+    {
+     "text": "Do you think creativity is something people are born with, or can it be learned?",
+     "textZh": "你认为创造力是天生的，还是可以后天培养的？"
+    },
+    {
+     "text": "Do you think handmade things are more valuable than things made by machines?",
+     "textZh": "你认为手工制作的东西比机器制造的东西更有价值吗？"
+    },
+    {
+     "text": "Should schools give children more time for creative activities?",
+     "textZh": "学校应该给孩子更多时间参加创造性活动吗？"
+    },
+    {
+     "text": "Do you think modern life gives people enough chances to be creative?",
+     "textZh": "你认为现代生活给了人们足够的发挥创造力的机会吗？"
+    }
+   ]
   },
   {
    "key": "p2-11cbafc3",
@@ -3472,7 +3542,24 @@
      ]
     }
    ],
-   "part3": []
+   "part3": [
+    {
+     "text": "What habits do you think are most important for staying healthy?",
+     "textZh": "你认为保持健康最重要的习惯是什么？"
+    },
+    {
+     "text": "Why do some people find it difficult to keep healthy habits?",
+     "textZh": "为什么有些人很难坚持健康习惯？"
+    },
+    {
+     "text": "Do you think people in your country pay enough attention to their health?",
+     "textZh": "你认为你们国家的人足够重视健康吗？"
+    },
+    {
+     "text": "How do you think people's attitudes towards health will change in the future?",
+     "textZh": "你认为人们对健康的态度在未来会如何变化？"
+    }
+   ]
   },
   {
    "key": "p2-e391d007",

@@ -334,7 +334,7 @@ export function openAITTS(): TTSProvider {
       const prepared = prepareExaminerSpeech({ text, speechAct: opts?.speechAct ?? "question", profile });
       const explicit = opts?.voice && opts.voice !== "auto" ? opts.voice : "";
       const voice = explicit || profile.voice || process.env.TTS_VOICE || "af_heart";
-      const res = await fetch(`${capBase}/dev/captioned_speech`, {
+      const res = await fetch(await assertSafeEndpoint(capBase, "/dev/captioned_speech"), {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -168,13 +168,13 @@ curl -sS --noproxy '*' http://localhost:8880/health        # {"status":"healthy"
 
 ### 考官语音引擎（本地 Kokoro，推荐）
 
-生产推荐本机 [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)：GPU 优先、离线、免额度，且 `/dev/captioned_speech` 提供词级时间戳（口型同步的数据源）。完整部署/保活（Windows NSSM / macOS launchd）见 [`docs/tts-engine-deployment.md`](./docs/tts-engine-deployment.md)。本机一键启动脚本默认引擎路径为 `D:\tts\Kokoro-FastAPI`，换机器时请先按文档部署，再按需调整 `scripts/start-kokoro.mjs` 顶部的 `ENGINE_DIR`。
+生产推荐本机 [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)：GPU 优先、离线、免额度，且 `/dev/captioned_speech` 提供词级时间戳（口型同步的数据源）。完整部署/保活（Windows NSSM / macOS launchd）见 [`docs/tts-engine-deployment.md`](./docs/tts-engine-deployment.md)。本机一键启动脚本默认引擎路径为 `D:\tts\Kokoro-FastAPI`，可用 `KOKORO_ENGINE_DIR` 环境变量覆盖；默认只绑 `127.0.0.1`，需局域网访问时用 `KOKORO_HOST` 显式放开。
 
 引擎健康状态由诊断中心实时探测；配置了受管服务时可直接从页面重启并验证恢复。
 
 ### 数据库迁移
 
-- Drizzle 迁移链在 `drizzle/`（当前至 `0006_digital_human_toggle`），`npx drizzle-kit push` 直接同步，或逐个应用迁移文件。
+- Drizzle 迁移链在 `drizzle/`（当前至 `0007_gate-audience`），`npx drizzle-kit push` 直接同步，或逐个应用迁移文件。
 - `tests/migration-check.mjs` 验证迁移链与 schema 完全一致（CI 强制）。
 
 ---
