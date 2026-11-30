@@ -3,8 +3,10 @@
  *
  * The real test is strictly timed: Part 1 = 4–5 min, Part 2 = 3–4 min
  * (1 min preparation + 2 min speaking), Part 3 = 4–5 min. We use the UPPER bound
- * of each range as a hard cap: when a part runs out of time the examiner closes
- * it and moves on, exactly like the real examiner does.
+ * of each range as a hard cap, except Part 1: 360s is a deliberate 1-minute
+ * extension over the official 300s maximum (decision 2026-11-30, Issue #30).
+ * When a part runs out of time the examiner closes it and moves on, exactly
+ * like the real examiner does.
  *
  * `budgetSeconds` is stored on the config snapshot, so a session that started
  * before this field existed still resolves a sensible value here.
