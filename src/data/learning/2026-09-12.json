@@ -2,7 +2,7 @@
  "version": 2,
  "season": "2026-09-12",
  "region": "大陆地区",
- "notes": "素材来自腾讯文档原文，未经人工审核，reviewStatus 一律为 draft；不得宣称为官方范文或官方评分。",
+ "notes": "素材来自腾讯文档原文，未经人工审核，reviewStatus 一律为 draft；不得宣称为官方范文或官方评分。其中 23 条（2 条 Part 1、21 条 Part 3）为 AI 草稿（source kind 为 ai-draft），同样未经人工审核。",
  "entries": [
   {
    "topicKey": "paper",
@@ -61534,6 +61534,1802 @@
      "targetBandHint": null
     }
    }
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "身份说明",
+      "note": "at the moment 说明现状；major in + 专业是 Part 1 高频表达",
+      "phrases": [
+       "at the moment",
+       "major in computer science"
+      ],
+      "text": "I'm a student at the moment — third year, majoring in computer science"
+     },
+     {
+      "label": "时间分配",
+      "note": "goes to 表示时间花在某事上；coursework 指课程作业",
+      "phrases": [
+       "goes to",
+       "coursework",
+       "part-time internship"
+      ],
+      "text": "Most of my time goes to classes and coursework + part-time internship on weekends"
+     },
+     {
+      "label": "收尾评价",
+      "note": "the mix 指学习与实习的结合；理论与现实对比收尾",
+      "phrases": [
+       "enjoy the mix",
+       "in the real world"
+      ],
+      "text": "I enjoy the mix — theory vs the real world"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "at the moment",
+      "zh": "目前"
+     },
+     {
+      "phrase": "major in",
+      "zh": "主修"
+     },
+     {
+      "phrase": "coursework",
+      "zh": "课程作业"
+     },
+     {
+      "phrase": "part-time internship",
+      "zh": "兼职实习"
+     },
+     {
+      "phrase": "in the real world",
+      "zh": "在现实世界中"
+     },
+     {
+      "phrase": "the mix",
+      "zh": "结合"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I'm a student at the moment — I'm in my third year at university, majoring in computer science. Most of my time goes to classes and coursework, though I also do a part-time internship on weekends.",
+      "[I actually enjoy the mix — studying gives me the theory, and the internship shows me how things work in the real world.]"
+     ],
+     "paragraphsZh": [
+      "我现在还是学生——大学三年级，主修计算机科学。大多数时间都花在上课和作业上，不过周末我还做一份兼职实习。[其实我挺喜欢这种结合的——学习给我理论知识，实习让我看到真实世界里事情是怎么运作的。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 1,
+   "text": "Do you work, or are you a student?",
+   "topicKey": "work-or-studies"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "位置说明",
+      "note": "方位 + 交通时间是回答 Where do you live 的标准信息",
+      "phrases": [
+       "in the north of",
+       "half an hour from",
+       "by metro"
+      ],
+      "text": "in the north of the city, about half an hour from the city centre by metro"
+     },
+     {
+      "label": "环境描述",
+      "note": "fairly 弱化语气，比 very 更自然；nearby 作后置修饰",
+      "phrases": [
+       "fairly quiet",
+       "neighbourhood",
+       "nearby"
+      ],
+      "text": "fairly quiet neighbourhood, mostly apartment blocks, with a small park nearby"
+     },
+     {
+      "label": "居住时长与评价",
+      "note": "现在完成时表持续居住；not as...as 比较结构",
+      "phrases": [
+       "for about three years",
+       "not as noisy as"
+      ],
+      "text": "I've lived there for about three years now"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "residential area",
+      "zh": "居民区"
+     },
+     {
+      "phrase": "city centre",
+      "zh": "市中心"
+     },
+     {
+      "phrase": "by metro",
+      "zh": "乘地铁"
+     },
+     {
+      "phrase": "neighbourhood",
+      "zh": "街区"
+     },
+     {
+      "phrase": "apartment blocks",
+      "zh": "公寓楼"
+     },
+     {
+      "phrase": "downtown",
+      "zh": "市中心（闹市区）"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I live in a residential area in the north of the city, about half an hour from the city centre by metro. It's a fairly quiet neighbourhood, mostly apartment blocks, with a small park nearby.",
+      "[I've lived there for about three years now, and I like it — it's convenient enough, but not as noisy as downtown.]"
+     ],
+     "paragraphsZh": [
+      "我住在城北的一个居民区，坐地铁到市中心大概半小时。那是个相当安静的街区，大多是公寓楼，附近还有个小公园。[我在那儿住了大概三年了，挺喜欢的——够方便，但不像市中心那么吵。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 1,
+   "text": "Where do you live?",
+   "topicKey": "the-area-you-live-in"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "核心观点",
+      "note": "around vs through 的对比让观点更清晰",
+      "phrases": [
+       "plan around",
+       "not through it"
+      ],
+      "text": "planning growth around nature, not through it"
+     },
+     {
+      "label": "具体措施",
+      "note": "build upwards/outwards 对比；instead of 引出替代方案",
+      "phrases": [
+       "green belt",
+       "build upwards",
+       "instead of"
+      ],
+      "text": "green belts, build upwards instead of outwards"
+     },
+     {
+      "label": "执行保障",
+      "note": "have teeth 是习语，表示“有约束力”",
+      "phrases": [
+       "have teeth",
+       "replace",
+       "pay into a fund"
+      ],
+      "text": "rules have teeth — developers replace every tree they remove"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "green belt",
+      "zh": "绿化带"
+     },
+     {
+      "phrase": "build upwards",
+      "zh": "向上发展"
+     },
+     {
+      "phrase": "eat into",
+      "zh": "侵占"
+     },
+     {
+      "phrase": "have teeth",
+      "zh": "有约束力"
+     },
+     {
+      "phrase": "pay into a fund",
+      "zh": "向基金缴费"
+     },
+     {
+      "phrase": "afterthought",
+      "zh": "事后才想到的事"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think the key is planning growth around nature, not through it. Cities can set clear boundaries — like green belts or protected parks — and then build upwards instead of outwards, so new housing doesn't eat into the remaining natural areas.",
+      "[It also helps when the rules have teeth — for example, if developers have to replace every tree they remove, or pay into a fund for maintaining parks, protection becomes part of the cost of growing, not an afterthought.]"
+     ],
+     "paragraphsZh": [
+      "我觉得关键是让城市发展围绕自然来规划，而不是穿过自然。城市可以划出明确的界限——比如绿化带或保护公园——然后向上发展而不是向外扩张，这样新住宅就不会侵占剩下的自然区域。[规则有约束力也会有帮助——比如开发商每砍一棵树就必须补种，或者向公园维护基金缴费，这样保护就成了发展的成本之一，而不是事后才想起来的事。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "How can cities protect natural places while still growing?",
+   "topicKey": "p2-574598ec"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "核心标准",
+      "note": "whether 引导的从句先立标准，再举例子",
+      "phrases": [
+       "fit into",
+       "daily lives"
+      ],
+      "text": "whether the building fits into people's daily lives"
+     },
+     {
+      "label": "使用场景",
+      "note": "三个并列条件 + 三个并列用途，结构对称",
+      "phrases": [
+       "easy to reach",
+       "open in the evenings",
+       "escape the heat"
+      ],
+      "text": "free, easy to reach, open in the evenings — study, meet friends, escape the heat"
+     },
+     {
+      "label": "设计对比",
+      "note": "however + 形容词表示让步；welcoming 与 cold 对比",
+      "phrases": [
+       "welcoming",
+       "stay longer",
+       "however grand"
+      ],
+      "text": "welcoming vs a cold, empty hall, however grand"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "fit into",
+      "zh": "融入"
+     },
+     {
+      "phrase": "community centre",
+      "zh": "社区中心"
+     },
+     {
+      "phrase": "escape the heat",
+      "zh": "躲暑"
+     },
+     {
+      "phrase": "welcoming",
+      "zh": "亲切宜人的"
+     },
+     {
+      "phrase": "stay longer",
+      "zh": "待得更久"
+     },
+     {
+      "phrase": "however grand",
+      "zh": "再宏伟"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think it's mostly about whether the building fits into people's daily lives. A library or community centre that is free, easy to reach, and open in the evenings will naturally get used a lot — people go there to study, meet friends, or just escape the heat in summer.",
+      "[Design matters too. If a place feels welcoming — plenty of light, comfortable seating, maybe a small café — people stay longer and come back. A cold, empty hall, however grand, usually stays empty.]"
+     ],
+     "paragraphsZh": [
+      "我觉得主要看这栋建筑是否融入了人们的日常生活。免费、方便到达、晚上也开放的图书馆或社区中心自然会被经常使用——人们去那里学习、见朋友，或者夏天去躲暑。[设计也很重要。如果一个地方让人感觉亲切——光线充足、座位舒适、也许还有个小咖啡馆——人们会待得更久、经常回来。再宏伟的冷清大厅，通常也是空着的。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "What makes a public building popular with local people?",
+   "topicKey": "p2-3d82d62f"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "立场限定",
+      "note": "先表态再加限定，避免绝对化",
+      "phrases": [
+       "within reason"
+      ],
+      "text": "Yes, within reason"
+     },
+     {
+      "label": "论据",
+      "note": "including 补充最受益人群，增强说服力",
+      "phrases": [
+       "shared resources",
+       "can't afford"
+      ],
+      "text": "shared resources — everyone, including people who can't afford much"
+     },
+     {
+      "label": "转折与建议",
+      "note": "that said 引出转折；给出花钱的具体方向",
+      "phrases": [
+       "that said",
+       "renovate",
+       "opening hours"
+      ],
+      "text": "That said, the money has to be spent well — longer opening hours or better collections"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "within reason",
+      "zh": "适度"
+     },
+     {
+      "phrase": "shared resources",
+      "zh": "共享资源"
+     },
+     {
+      "phrase": "can't afford",
+      "zh": "负担不起"
+     },
+     {
+      "phrase": "cut budgets",
+      "zh": "削减预算"
+     },
+     {
+      "phrase": "renovate",
+      "zh": "翻新"
+     },
+     {
+      "phrase": "opening hours",
+      "zh": "开放时间"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Yes, I think so, within reason. Libraries and museums are shared resources — they give everyone, including people who can't afford much, a place to learn and to enjoy culture. Cutting their budgets usually hurts the people who need them most.",
+      "[That said, the money has to be spent well. Renovating a building nobody visits is a waste; it makes more sense to fund longer opening hours or better collections, things people actually use.]"
+     ],
+     "paragraphsZh": [
+      "是的，我认为应该，但要适度。图书馆和博物馆是共享资源——它们让每个人，包括负担不起太多的人，都有地方学习和享受文化。削减它们的预算通常伤害的是最需要它们的人。[话虽如此，钱得花得值。翻新一栋没人去的建筑是浪费；更有意义的是延长开放时间或丰富馆藏这些人们真正会用的东西。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Should governments spend more money on public buildings such as libraries and museums?",
+   "topicKey": "p2-3d82d62f"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "从基础做起",
+      "note": "genuinely 强调“真正”；rather than just cheap 对比",
+      "phrases": [
+       "the basics",
+       "genuinely healthy",
+       "move around"
+      ],
+      "text": "start with the basics — lunch genuinely healthy, real time to move around"
+     },
+     {
+      "label": "习惯养成",
+      "note": "form early 点出时间窗口；so 引出结论",
+      "phrases": [
+       "form early",
+       "matters a lot"
+      ],
+      "text": "Habits form early, so the school environment matters a lot"
+     },
+     {
+      "label": "讲清为什么",
+      "note": "why vs what 对比；stick 在此表示“记住、奏效”",
+      "phrases": [
+       "tend to stick",
+       "poster on the wall"
+      ],
+      "text": "teach why these habits matter, not just tell them what to do"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "the basics",
+      "zh": "基础"
+     },
+     {
+      "phrase": "genuinely healthy",
+      "zh": "真正健康"
+     },
+     {
+      "phrase": "form early",
+      "zh": "从小养成"
+     },
+     {
+      "phrase": "stick",
+      "zh": "记住、奏效"
+     },
+     {
+      "phrase": "poster on the wall",
+      "zh": "墙上的海报"
+     },
+     {
+      "phrase": "practical way",
+      "zh": "实践方式"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Schools could start with the basics — make sure lunch is genuinely healthy rather than just cheap, and give children real time to move around instead of keeping them at their desks all day. Habits form early, so the school environment matters a lot.",
+      "[They can also teach children why these habits matter, not just tell them what to do. A short class on sleep or nutrition, taught in a practical way, tends to stick far better than a poster on the wall.]"
+     ],
+     "paragraphsZh": [
+      "学校可以从基础做起——保证午餐真正健康而不只是便宜，让孩子们有真正的时间活动，而不是整天坐在课桌前。习惯从小养成，所以学校环境非常重要。[学校还可以教孩子们为什么这些习惯重要，而不只是告诉他们该做什么。一堂关于睡眠或营养的实践课，比墙上的一张海报管用得多。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "What can schools do to help children develop healthy habits?",
+   "topicKey": "p2-9aa854ae"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "直接表态",
+      "note": "honestly 开头表真诚态度；harder 呼应 easy 的反义",
+      "phrases": [
+       "honestly",
+       "makes it harder"
+      ],
+      "text": "Honestly, no — modern life makes it harder"
+     },
+     {
+      "label": "难的方面",
+      "note": "三个并列的现代生活习惯，画面感强",
+      "phrases": [
+       "eat on the go",
+       "stay up late"
+      ],
+      "text": "sit at a desk all day, eat on the go, stay up late looking at screens"
+     },
+     {
+      "label": "转折",
+      "note": "on the other hand 转折；default 指默认状态",
+      "phrases": [
+       "on the other hand",
+       "look up",
+       "default"
+      ],
+      "text": "On the other hand, information is everywhere now"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "eat on the go",
+      "zh": "边走边吃"
+     },
+     {
+      "phrase": "stay up late",
+      "zh": "熬夜"
+     },
+     {
+      "phrase": "take extra effort",
+      "zh": "需要额外努力"
+     },
+     {
+      "phrase": "on the other hand",
+      "zh": "另一方面"
+     },
+     {
+      "phrase": "look up",
+      "zh": "查阅"
+     },
+     {
+      "phrase": "default",
+      "zh": "默认状态"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Honestly, no — modern life makes it harder in some ways. Many people sit at a desk all day, eat on the go, and stay up late looking at screens. Healthy choices take extra effort when everything around you pushes the other way.",
+      "[On the other hand, information is everywhere now. Anyone can look up a healthy recipe or a home workout in seconds, so I'd say staying healthy is possible — it's just not the easy default anymore.]"
+     ],
+     "paragraphsZh": [
+      "老实说，不容易——现代生活在某些方面让这件事更难了。很多人整天坐在办公桌前、边走边吃、熬夜看屏幕。当周围的一切都在把你往反方向推时，健康的选择需要额外的努力。[另一方面，信息现在无处不在。任何人都能在几秒内查到健康食谱或居家锻炼方法，所以我觉得保持健康是可能的——只是不再是轻松的默认状态了。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Is it easy for people to stay healthy in modern life? Why or why not?",
+   "topicKey": "p2-9aa854ae"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "政府责任",
+      "note": "have a role to play 是议论常用语；end up costing 点出代价",
+      "phrases": [
+       "have a role to play",
+       "healthcare system"
+      ],
+      "text": "governments have a role to play — unhealthy lifestyles cost the healthcare system"
+     },
+     {
+      "label": "温和手段",
+      "note": "nudge 指轻推、引导，比 force 语气弱，符合语境",
+      "phrases": [
+       "sugary drinks",
+       "subsidy",
+       "nudge"
+      ],
+      "text": "taxes on sugary drinks, subsidies for fresh food — nudge, not force"
+     },
+     {
+      "label": "补充措施",
+      "note": "in the long run 呼应长远效果；两个并列建议",
+      "phrases": [
+       "public campaigns",
+       "in the long run"
+      ],
+      "text": "public campaigns + cities built with safe places to walk and cycle"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "have a role to play",
+      "zh": "有责任/作用"
+     },
+     {
+      "phrase": "healthcare system",
+      "zh": "医疗系统"
+     },
+     {
+      "phrase": "sugary drinks",
+      "zh": "含糖饮料"
+     },
+     {
+      "phrase": "subsidy",
+      "zh": "补贴"
+     },
+     {
+      "phrase": "nudge",
+      "zh": "轻推"
+     },
+     {
+      "phrase": "in the long run",
+      "zh": "从长远看"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Yes, I think governments have a role to play, because unhealthy lifestyles end up costing the whole healthcare system. Things like taxes on sugary drinks or subsidies for fresh food can nudge people in the right direction without forcing anyone.",
+      "[But it can't just be rules and taxes. Public campaigns that actually show people how to cook cheap healthy meals, or cities built with safe places to walk and cycle, probably do more in the long run.]"
+     ],
+     "paragraphsZh": [
+      "是的，我认为政府有责任，因为不健康的生活方式最终会让整个医疗系统付出代价。对含糖饮料征税或补贴新鲜食物这类措施，可以在不强迫任何人的情况下把人们往正确的方向推一把。[但光靠规章和税收还不够。真正教人们如何做便宜又健康的饭菜的公益宣传，或者建有安全步行和骑行场所的城市，从长远看可能作用更大。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Should governments do more to encourage people to live healthily?",
+   "topicKey": "p2-9aa854ae"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "总体判断",
+      "note": "though 让步，承认阅读未消失；changed form 是核心观察",
+      "phrases": [
+       "reading for pleasure",
+       "changed form"
+      ],
+      "text": "Yes, though reading itself hasn't disappeared — it's just changed form"
+     },
+     {
+      "label": "新形式举例",
+      "note": "三个并列例子；rather than 对比旧形式",
+      "phrases": [
+       "fan fiction",
+       "rather than"
+      ],
+      "text": "short articles, comics, or fan fiction on phones, rather than a novel for an hour"
+     },
+     {
+      "label": "真正问题",
+      "note": "more about X than Y 句式，指出问题在注意力",
+      "phrases": [
+       "attention",
+       "competing for",
+       "hard work"
+      ],
+      "text": "The problem is more about attention than interest"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "reading for pleasure",
+      "zh": "休闲阅读"
+     },
+     {
+      "phrase": "changed form",
+      "zh": "改变了形式"
+     },
+     {
+      "phrase": "fan fiction",
+      "zh": "同人小说"
+     },
+     {
+      "phrase": "attention",
+      "zh": "注意力"
+     },
+     {
+      "phrase": "competing for",
+      "zh": "争夺"
+     },
+     {
+      "phrase": "hard work",
+      "zh": "苦差事"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Yes, I think it is, though reading itself hasn't disappeared — it's just changed form. Many young people now read on their phones: short articles, comics, or fan fiction, rather than sitting down with a novel for an hour.",
+      "[The problem is more about attention than interest. With videos and games competing for every free minute, a long book feels like hard work. So I'd say pleasure reading is less common, but not gone — it just looks different now.]"
+     ],
+     "paragraphsZh": [
+      "是的，我认为是这样，不过阅读本身并没有消失——只是形式变了。很多年轻人现在用手机阅读：短文章、漫画或同人小说，而不是坐下来花一小时读小说。[问题更多在于注意力而非兴趣。有了视频和游戏争夺每一分钟空闲，读一本长篇小说感觉像苦差事。所以我说休闲阅读变少了，但并没有消失——只是现在看起来不一样了。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think reading for pleasure is becoming less popular among young people?",
+   "topicKey": "p2-3d02f6ff"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "总体判断",
+      "note": "probably 弱化语气；mainly because 引出主因",
+      "phrases": [
+       "listen less carefully",
+       "at the same time"
+      ],
+      "text": "we probably do listen less carefully, mainly because we're almost always doing something else"
+     },
+     {
+      "label": "具体表现",
+      "note": "half-listen 是生动表达；slips past 形象",
+      "phrases": [
+       "half-listen",
+       "slips past"
+      ],
+      "text": "check phones during conversations, half-listen while working — detail slips past"
+     },
+     {
+      "label": "原因澄清",
+      "note": "It's not that... it's that... 否定误解、澄清原因",
+      "phrases": [
+       "attention is divided",
+       "competing with"
+      ],
+      "text": "It's not that people care less — it's that attention is divided"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "half-listen",
+      "zh": "半听"
+     },
+     {
+      "phrase": "slip past",
+      "zh": "溜过去"
+     },
+     {
+      "phrase": "attention is divided",
+      "zh": "注意力被分散"
+     },
+     {
+      "phrase": "competing with",
+      "zh": "与……竞争"
+     },
+     {
+      "phrase": "more of an effort",
+      "zh": "更费力"
+     },
+     {
+      "phrase": "at the same time",
+      "zh": "同时"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think we probably do listen less carefully, mainly because we're almost always doing something else at the same time. People check their phones during conversations, or half-listen while working, so a lot of detail just slips past.",
+      "[It's not that people care less — it's that attention is divided. In the past, a conversation was often the only thing happening; now it's competing with notifications, so listening has become more of an effort.]"
+     ],
+     "paragraphsZh": [
+      "我觉得我们现在的确听得没那么认真，主要是因为我们几乎总是在同时做别的事。人们在交谈时查看手机，或者工作时半听半听，很多细节就这样溜过去了。[不是人们不在乎了——而是注意力被分散了。过去，交谈往往是唯一正在发生的事；现在它要和各种通知竞争，所以认真倾听变得更费力了。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think people today listen less carefully than people did in the past, and why?",
+   "topicKey": "p2-37eec66e"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "一方面更愿意",
+      "note": "in some ways 限定范围；less of a big deal 表示不再是大事",
+      "phrases": [
+       "viewpoints",
+       "less of a big deal",
+       "lose face"
+      ],
+      "text": "see far more viewpoints online; changing your mind is less of a big deal"
+     },
+     {
+      "label": "另一方面",
+      "note": "another side to it 引出对立面；bubble 指信息茧房",
+      "phrases": [
+       "social media",
+       "bubble",
+       "stubborn"
+      ],
+      "text": "social media pushes people into groups where everyone agrees — bubbles"
+     },
+     {
+      "label": "总结",
+      "note": "in principle vs in practice 对比收尾",
+      "phrases": [
+       "in principle",
+       "in practice",
+       "flexible"
+      ],
+      "text": "more flexible in principle, but not always in practice"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "change your mind",
+      "zh": "改变主意"
+     },
+     {
+      "phrase": "lose face",
+      "zh": "丢面子"
+     },
+     {
+      "phrase": "in principle",
+      "zh": "原则上"
+     },
+     {
+      "phrase": "in practice",
+      "zh": "实践中"
+     },
+     {
+      "phrase": "stubborn",
+      "zh": "固执的"
+     },
+     {
+      "phrase": "bubble",
+      "zh": "信息茧房"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "In some ways, yes. People today see far more viewpoints online, and changing your mind is less of a big deal than it used to be — you can update your opinion quietly without losing face in front of everyone.",
+      "[But there's another side to it. Social media also pushes people into groups where everyone agrees with each other, and in those bubbles, people can become even more stubborn. So I'd say we're more flexible in principle, but not always in practice.]"
+     ],
+     "paragraphsZh": [
+      "在某些方面，是的。现在人们在网上能看到多得多的观点，改变主意也不再像过去那样是件大事——你可以悄悄更新自己的看法，而不必在众人面前丢面子。[但也有另一面。社交媒体也会把人们推入彼此观点一致的群体，在那些信息茧房里，人们反而可能变得更加固执。所以我说原则上我们更灵活了，但实践中不一定。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think people today are more willing to change their opinions than people in the past?",
+   "topicKey": "p2-e17f4f2d"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "主因：默认经验",
+      "note": "assumes 点出设计前提；mean nothing to you 表完全陌生",
+      "phrases": [
+       "assume",
+       "gestures",
+       "mean nothing"
+      ],
+      "text": "new technology assumes you already know how the last version worked"
+     },
+     {
+      "label": "信心问题",
+      "note": "be afraid of doing sth 结构；avoid trying 表回避",
+      "phrases": [
+       "confidence issue",
+       "press the wrong button",
+       "avoid trying"
+      ],
+      "text": "afraid of breaking something or pressing the wrong button, so they avoid trying"
+     },
+     {
+      "label": "转折收尾",
+      "note": "pick it up 是习语，表学会；faster than they expect 表出乎意料",
+      "phrases": [
+       "patient guidance",
+       "pick it up"
+      ],
+      "text": "Once they get a little patient guidance, most pick it up faster than they expect"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "assume",
+      "zh": "默认"
+     },
+     {
+      "phrase": "gestures",
+      "zh": "手势"
+     },
+     {
+      "phrase": "confidence issue",
+      "zh": "信心问题"
+     },
+     {
+      "phrase": "press the wrong button",
+      "zh": "按错按钮"
+     },
+     {
+      "phrase": "patient guidance",
+      "zh": "耐心的指导"
+     },
+     {
+      "phrase": "pick it up",
+      "zh": "掌握、学会"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think the main reason is that new technology often assumes you already know how the last version worked. If you've never used a smartphone or an app before, the icons and gestures mean nothing to you, so even simple tasks feel confusing.",
+      "[There's also a confidence issue. Some people are afraid of breaking something or pressing the wrong button, so they avoid trying. Once they get a little patient guidance, most of them pick it up faster than they expect.]"
+     ],
+     "paragraphsZh": [
+      "我认为主要原因是新技术常常默认你已经知道上一代产品怎么用。如果你从没用过智能手机或应用，那些图标和手势对你来说毫无意义，所以即使简单的任务也让人困惑。[还有一个信心问题。有些人害怕弄坏东西或按错按钮，所以干脆不去尝试。一旦得到一点耐心的指导，他们大多学得比自己预想的要快。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Why do some people find new technology difficult to use?",
+   "topicKey": "p2-8410a60e"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "总体判断",
+      "note": "more about X than Y 句式，指出本质是经验",
+      "phrases": [
+       "experience",
+       "age itself"
+      ],
+      "text": "more about experience than age itself"
+     },
+     {
+      "label": "年轻人优势",
+      "note": "grow up surrounded by 表成长环境；feels natural 表自然",
+      "phrases": [
+       "grow up surrounded by",
+       "feels natural",
+       "exposure"
+      ],
+      "text": "Young people grow up surrounded by screens, so the logic of apps feels natural"
+     },
+     {
+      "label": "限定收尾",
+      "note": "that said 转折；not the whole story 常用收尾",
+      "phrases": [
+       "manage very well",
+       "not the whole story"
+      ],
+      "text": "plenty of older people manage very well; age is a factor, but not the whole story"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "grow up surrounded by",
+      "zh": "在……环绕中长大"
+     },
+     {
+      "phrase": "from scratch",
+      "zh": "从头开始"
+     },
+     {
+      "phrase": "manage very well",
+      "zh": "应付得很好"
+     },
+     {
+      "phrase": "beyond",
+      "zh": "超出"
+     },
+     {
+      "phrase": "not the whole story",
+      "zh": "不是全部原因"
+     },
+     {
+      "phrase": "exposure",
+      "zh": "接触"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Generally, yes — but I think it's more about experience than age itself. Young people grow up surrounded by screens, so the logic of apps feels natural to them. Older people didn't have that exposure, so they have to learn the habits from scratch.",
+      "[That said, plenty of older people manage very well once someone shows them patiently, and plenty of young people struggle with anything beyond social media. So age is a factor, but it's not the whole story.]"
+     ],
+     "paragraphsZh": [
+      "总体上是的——但我觉得这更多是经验问题而非年龄本身。年轻人在屏幕环绕中长大，所以应用的逻辑对他们来说很自然。老年人没有这种接触，所以得从头学起这些使用习惯。[话虽如此，很多老年人在有人耐心教的情况下用得很好，很多年轻人除了社交媒体之外的东西也搞不定。所以年龄是个因素，但不是全部原因。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think older people have more difficulty with new technology than young people?",
+   "topicKey": "p2-8410a60e"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "立场",
+      "note": "in their own interest 点出符合企业利益",
+      "phrases": [
+       "in their own interest"
+      ],
+      "text": "Yes — it's in their own interest, too"
+     },
+     {
+      "label": "代价论证",
+      "note": "give up / call customer service 两个后果并列",
+      "phrases": [
+       "give up",
+       "customer service"
+      ],
+      "text": "people give up and buy something else, or call customer service, which costs money"
+     },
+     {
+      "label": "何为简单",
+      "note": "doesn't mean... It means... 澄清定义；on the surface vs underneath 对比",
+      "phrases": [
+       "on the surface",
+       "underneath",
+       "common tasks"
+      ],
+      "text": "easy means common tasks obvious, advanced stuff hidden but findable"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "in their own interest",
+      "zh": "符合自身利益"
+     },
+     {
+      "phrase": "give up",
+      "zh": "放弃"
+     },
+     {
+      "phrase": "customer service",
+      "zh": "客服"
+     },
+     {
+      "phrase": "on the surface",
+      "zh": "表面上"
+     },
+     {
+      "phrase": "underneath",
+      "zh": "内里"
+     },
+     {
+      "phrase": "common tasks",
+      "zh": "常用任务"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Yes, I think they should — it's in their own interest, too. If a product is confusing, people just give up and buy something else, or they call customer service, which costs the company money. Clear design keeps customers happy and saves support costs.",
+      "[Of course, 'easy' doesn't mean removing features. It means making the common tasks obvious and hiding the advanced stuff where people who need it can still find it. A good product should feel simple on the surface and powerful underneath.]"
+     ],
+     "paragraphsZh": [
+      "是的，我认为应该——这也符合它们自身的利益。如果产品让人困惑，人们干脆放弃去买别的，或者打电话给客服，这会让公司花钱。清晰的设计让顾客满意，也节省了支持成本。[当然，“简单”不意味着去掉功能。它意味着让常用任务一目了然，把高级功能藏在需要的人能找到的地方。好的产品表面上应该感觉简单，内里强大。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Should companies make their products easier to use?",
+   "topicKey": "p2-8410a60e"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "总体判断",
+      "note": "the pace 指发展速度；hard to follow 表难以跟上",
+      "phrases": [
+       "the pace",
+       "hard to follow"
+      ],
+      "text": "For most people, yes — the pace is hard to follow"
+     },
+     {
+      "label": "具体感受",
+      "note": "just when... 句式表刚适应就变化；feel outdated 表过时",
+      "phrases": [
+       "feel outdated",
+       "constantly behind"
+      ],
+      "text": "Just when you've got used to one version, a new one arrives"
+     },
+     {
+      "label": "解决方向",
+      "note": "slowing down is the answer 表否定放慢；run just to stand still 是形象表达",
+      "phrases": [
+       "tech-savvy",
+       "stand still"
+      ],
+      "text": "better design and better support, not slowing down"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "keep up with",
+      "zh": "跟上"
+     },
+     {
+      "phrase": "the pace",
+      "zh": "速度"
+     },
+     {
+      "phrase": "feel outdated",
+      "zh": "感觉过时"
+     },
+     {
+      "phrase": "constantly behind",
+      "zh": "总是落后"
+     },
+     {
+      "phrase": "tech-savvy",
+      "zh": "精通技术的"
+     },
+     {
+      "phrase": "stand still",
+      "zh": "原地不动"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "For most people, I'd say yes — the pace is hard to follow. Just when you've got used to one app or device, a new version arrives, and the skills you learned feel outdated. That can leave people feeling constantly behind.",
+      "[But I'm not sure slowing down is the answer. The real fix is probably better design and better support — products that update gradually, and clear guides for people who aren't tech-savvy — so ordinary users don't have to run just to stand still.]"
+     ],
+     "paragraphsZh": [
+      "对大多数人来说，我觉得是的——发展速度很难跟上。刚习惯了一个应用或设备，新版本就来了，刚学会的技能就感觉过时了。这会让人总觉得落在后面。[但我不确定放慢速度就是答案。真正的解决办法可能是更好的设计和更好的支持——循序渐进地更新产品，给不擅长技术的人提供清晰的指南——这样普通用户就不必为了原地不动而拼命奔跑了。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think technology is developing too fast for most people to keep up with?",
+   "topicKey": "p2-8410a60e"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "两者都有",
+      "note": "a bit of both 是口语常用表达；notice connections 表注意到联系",
+      "phrases": [
+       "a bit of both",
+       "imaginative"
+      ],
+      "text": "a bit of both — some seem naturally more imaginative"
+     },
+     {
+      "label": "可练习",
+      "note": "the more... the better... 比较级递进句式",
+      "phrases": [
+       "practise",
+       "coming up with ideas"
+      ],
+      "text": "creativity is also a skill: the more you practise, the better you get"
+     },
+     {
+      "label": "环境作用",
+      "note": "punished for 表因……受罚；sets the starting point 表决定起点",
+      "phrases": [
+       "experiment",
+       "starting point",
+       "how far you go"
+      ],
+      "text": "time to experiment, not punished for strange ideas"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "a bit of both",
+      "zh": "两者都有"
+     },
+     {
+      "phrase": "imaginative",
+      "zh": "有想象力的"
+     },
+     {
+      "phrase": "practise",
+      "zh": "练习"
+     },
+     {
+      "phrase": "experiment",
+      "zh": "尝试"
+     },
+     {
+      "phrase": "starting point",
+      "zh": "起点"
+     },
+     {
+      "phrase": "how far you go",
+      "zh": "能走多远"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think it's a bit of both. Some people do seem naturally more imaginative — they notice unusual connections that others miss. But creativity is also a skill: the more you practise coming up with ideas, the better you get at it.",
+      "[Schools and workplaces can help a lot here. If people are given time to experiment and aren't punished for strange ideas, most of them become noticeably more creative. So I'd say talent sets the starting point, but practice decides how far you go.]"
+     ],
+     "paragraphsZh": [
+      "我觉得两者都有。有些人天生似乎更有想象力——他们能注意到别人忽略的不寻常联系。但创造力也是一种技能：你越练习想出主意，就越擅长。[学校和工作场所在这方面能帮大忙。如果给人们时间去尝试，不因奇怪的想法而惩罚他们，大多数人都会明显变得更有创造力。所以我认为天赋决定起点，但练习决定你能走多远。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think creativity is something people are born with, or can it be learned?",
+   "topicKey": "p2-38957a5c"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "手工的价值",
+      "note": "carry a personal touch 表带有个人印记；went into 表投入",
+      "phrases": [
+       "personal touch",
+       "went into"
+      ],
+      "text": "handmade things carry a personal touch machines can't copy"
+     },
+     {
+      "label": "独一无二",
+      "note": "no two pieces are exactly the same 是强调句式",
+      "phrases": [
+       "no two pieces are exactly the same",
+       "feel special"
+      ],
+      "text": "no two pieces are exactly the same, which makes them feel special"
+     },
+     {
+      "label": "看需求",
+      "note": "depends on what you need 表视需求而定；win on practicality 表实用性胜出",
+      "phrases": [
+       "depends on",
+       "emotional value",
+       "win on practicality"
+      ],
+      "text": "handmade: emotional value; machine-made: win on practicality"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "personal touch",
+      "zh": "个人印记"
+     },
+     {
+      "phrase": "no two pieces are exactly the same",
+      "zh": "没有两件完全相同"
+     },
+     {
+      "phrase": "emotional value",
+      "zh": "情感价值"
+     },
+     {
+      "phrase": "win on practicality",
+      "zh": "在实用性上胜出"
+     },
+     {
+      "phrase": "went into",
+      "zh": "投入"
+     },
+     {
+      "phrase": "depends on",
+      "zh": "取决于"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "In some ways, yes — handmade things carry a personal touch that machines can't copy. You can feel the time and care that went into them, and no two pieces are exactly the same, which makes them feel special.",
+      "[But 'more valuable' depends on what you need. A handmade chair might be beautiful, but a machine-made one is usually cheaper, stronger, and exactly the same every time. So I'd say handmade things have emotional value, while machine-made things win on practicality.]"
+     ],
+     "paragraphsZh": [
+      "在某些方面，是的——手工制品有机器无法复制的个人印记。你能感受到投入其中的时间和用心，而且没有两件是完全相同的，这让它们感觉特别。[但“更有价值”取决于你的需求。一把手工椅子可能很美，但机器做的通常更便宜、更结实，而且每次都一模一样。所以我认为手工制品有情感价值，而机器制品在实用性上胜出。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think handmade things are more valuable than things made by machines?",
+   "topicKey": "p2-38957a5c"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "现状问题",
+      "note": "so much time on... that... 表时间过多；barely any room 表几乎没空间",
+      "phrases": [
+       "memorisation",
+       "barely any room"
+      ],
+      "text": "so much time on tests and memorisation, barely any room left to draw or build"
+     },
+     {
+      "label": "这些活动的价值",
+      "note": "yet 转折；exactly 强调",
+      "phrases": [
+       "build confidence",
+       "problem-solving skills"
+      ],
+      "text": "those activities build confidence and problem-solving skills"
+     },
+     {
+      "label": "不冲突",
+      "note": "doesn't have to mean... 表不一定意味着；come back fresher 表回来时更有精神",
+      "phrases": [
+       "make a real difference",
+       "fresher",
+       "engaged"
+      ],
+      "text": "an hour or two a week of art or making things can make a real difference"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "memorisation",
+      "zh": "背诵"
+     },
+     {
+      "phrase": "barely any room",
+      "zh": "几乎没有空间"
+     },
+     {
+      "phrase": "problem-solving skills",
+      "zh": "解决问题的能力"
+     },
+     {
+      "phrase": "make a real difference",
+      "zh": "带来真正的改变"
+     },
+     {
+      "phrase": "fresher",
+      "zh": "更有精神"
+     },
+     {
+      "phrase": "engaged",
+      "zh": "投入的"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Yes, I definitely think so. Children spend so much time on tests and memorisation that there's barely any room left to draw, build, or just invent things. Yet those are exactly the activities that build confidence and problem-solving skills.",
+      "[It doesn't have to mean less academic work, either. Even an hour or two a week of art, music, or making things can make a real difference — children come back to their other subjects fresher and more engaged.]"
+     ],
+     "paragraphsZh": [
+      "是的，我绝对这么认为。孩子们花太多时间在考试和背诵上，几乎没剩下画画、搭建或发明东西的时间。然而正是这些活动培养了自信和解决问题的能力。[这也不意味着要减少学业。即使每周一两个小时的艺术、音乐或手工制作，也能带来真正的改变——孩子们回到其他科目时会更有精神、更投入。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Should schools give children more time for creative activities?",
+   "topicKey": "p2-38957a5c"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "时间被占满",
+      "note": "ready-made 表现成的；scroll through 表刷",
+      "phrases": [
+       "ready-made entertainment",
+       "scroll through"
+      ],
+      "text": "full of ready-made entertainment — scroll through videos for hours"
+     },
+     {
+      "label": "缺少空白",
+      "note": "less unstructured time than... 比较；needs that empty space 表需要空白",
+      "phrases": [
+       "unstructured time",
+       "empty space"
+      ],
+      "text": "less unstructured time than they used to; creativity needs that empty space"
+     },
+     {
+      "label": "好的一面",
+      "note": "on the plus side 表好的一面；the hard part is... 表难的是",
+      "phrases": [
+       "on the plus side",
+       "make time for"
+      ],
+      "text": "the tools have never been cheaper — the hard part is making time"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "ready-made entertainment",
+      "zh": "现成的娱乐"
+     },
+     {
+      "phrase": "unstructured time",
+      "zh": "无安排的时间"
+     },
+     {
+      "phrase": "on the plus side",
+      "zh": "好的一面是"
+     },
+     {
+      "phrase": "make time for",
+      "zh": "腾出时间"
+     },
+     {
+      "phrase": "scroll through",
+      "zh": "刷（视频）"
+     },
+     {
+      "phrase": "empty space",
+      "zh": "空白"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "Honestly, not really. Modern life is full of ready-made entertainment — you can scroll through videos for hours without creating anything yourself. People have less unstructured time than they used to, and creativity needs that empty space.",
+      "[On the plus side, the tools have never been cheaper. Anyone with a phone can record music, edit video, or publish a story for free. So the chances are there — the hard part is actually making time for them.]"
+     ],
+     "paragraphsZh": [
+      "老实说，不太够。现代生活充满了现成的娱乐——你可以刷几个小时视频而不创造任何东西。人们比过去拥有的无安排时间更少了，而创造力需要那种空白。[好的一面是，工具从来没有这么便宜过。任何人用手机就能录音乐、剪视频或免费发表故事。所以机会是有的——难的是真正为它们腾出时间。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think modern life gives people enough chances to be creative?",
+   "topicKey": "p2-38957a5c"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "三个重点",
+      "note": "the three big ones 口语化列举；makes everything else easier 表让一切更容易",
+      "phrases": [
+       "the three big ones",
+       "home-cooked meals"
+      ],
+      "text": "sleep, movement, and food — the three big ones"
+     },
+     {
+      "label": "具体做法",
+      "note": "even a short walk 表哪怕短短散步；you know what's in them 表知道成分",
+      "phrases": [
+       "home-cooked meals",
+       "keeps your body working well"
+      ],
+      "text": "seven or eight hours of sleep; a short walk every day; home-cooked meals"
+     },
+     {
+      "label": "坚持而非完美",
+      "note": "rather than 对比；does far more than 表作用大得多",
+      "phrases": [
+       "consistency",
+       "rather than",
+       "give up"
+      ],
+      "text": "consistency rather than perfection — a small habit you actually keep"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "the three big ones",
+      "zh": "最重要的三点"
+     },
+     {
+      "phrase": "home-cooked meals",
+      "zh": "家常饭菜"
+     },
+     {
+      "phrase": "consistency",
+      "zh": "坚持"
+     },
+     {
+      "phrase": "rather than",
+      "zh": "而非"
+     },
+     {
+      "phrase": "give up",
+      "zh": "放弃"
+     },
+     {
+      "phrase": "extreme diet",
+      "zh": "极端节食"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "For me, the three big ones are sleep, movement, and food. Getting seven or eight hours of sleep makes everything else easier, and even a short walk every day keeps your body working well. Eating mostly home-cooked meals helps too, because you know what's in them.",
+      "[What matters most, though, is consistency rather than perfection. A small habit you actually keep — like walking after dinner — does far more than an extreme diet you give up after a week.]"
+     ],
+     "paragraphsZh": [
+      "对我来说，最重要的三点是睡眠、运动和饮食。睡七八个小时会让其他一切都更容易，每天哪怕短短的散步也能让身体保持良好状态。多吃家常饭菜也有帮助，因为你知道里面有什么。[不过最重要的是坚持而非完美。一个你真正能保持的小习惯——比如饭后散步——比一周就放弃的极端节食有用得多。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "What habits do you think are most important for staying healthy?",
+   "topicKey": "p2-e4442e44"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "核心矛盾",
+      "note": "pay off slowly vs feel good right away 对比；whereas 表而",
+      "phrases": [
+       "pay off",
+       "right away"
+      ],
+      "text": "healthy habits pay off slowly, unhealthy ones feel good right away"
+     },
+     {
+      "label": "具体例子",
+      "note": "going to the gym is tiring 表当下辛苦；months later 表延迟回报",
+      "phrases": [
+       "pay off slowly",
+       "late-night snack"
+      ],
+      "text": "gym is tiring today, benefit comes months later; snack is enjoyable immediately"
+     },
+     {
+      "label": "日程加剧",
+      "note": "make it worse 表使情况更糟；fall back on 表退回",
+      "phrases": [
+       "fall back on",
+       "willpower",
+       "routine"
+      ],
+      "text": "busy schedules make it worse — fall back on what's quick and easy"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "pay off",
+      "zh": "见效、回报"
+     },
+     {
+      "phrase": "right away",
+      "zh": "立刻"
+     },
+     {
+      "phrase": "fall back on",
+      "zh": "退回、依赖"
+     },
+     {
+      "phrase": "willpower",
+      "zh": "意志力"
+     },
+     {
+      "phrase": "routine",
+      "zh": "日常安排"
+     },
+     {
+      "phrase": "extra work",
+      "zh": "额外的工作"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think the main problem is that healthy habits pay off slowly, while unhealthy ones feel good right away. Going to the gym is tiring today and the benefit comes months later, whereas a late-night snack is enjoyable immediately — so it's easy to choose the snack.",
+      "[Busy schedules make it worse. When people are tired after a long day, cooking a proper meal or exercising feels like extra work, so they fall back on what's quick and easy. Changing that usually needs a change in routine, not just willpower.]"
+     ],
+     "paragraphsZh": [
+      "我认为主要问题是健康习惯见效慢，而不健康的习惯立刻让人愉快。今天去健身房很累，好处要几个月后才来，而深夜零食马上就能享受——所以很容易选择零食。[忙碌的日程让情况更糟。当人们劳累了一整天后，做一顿正经饭或锻炼感觉像是额外的工作，于是他们就退回了图快图方便的选择。改变这一点通常需要改变日常安排，而不仅仅是靠意志力。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Why do some people find it difficult to keep healthy habits?",
+   "topicKey": "p2-e4442e44"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "情况不一",
+      "note": "it's mixed 表情况不一；more health-conscious than before 表比以前更注重健康",
+      "phrases": [
+       "it's mixed",
+       "health-conscious"
+      ],
+      "text": "it's mixed — young people in cities are more health-conscious"
+     },
+     {
+      "label": "城市年轻人",
+      "note": "track their steps 表记录步数；has become fashionable 表成了时尚",
+      "phrases": [
+       "track their steps",
+       "has become fashionable"
+      ],
+      "text": "gyms everywhere; friends track steps or watch what they eat"
+     },
+     {
+      "label": "另一面",
+      "note": "only think about... when... 表只有……才……；a long way to go 表还有很长的路",
+      "phrases": [
+       "awareness",
+       "check-up",
+       "a long way to go"
+      ],
+      "text": "smaller towns: awareness still low; check-ups seen as a waste of money"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "health-conscious",
+      "zh": "注重健康的"
+     },
+     {
+      "phrase": "track their steps",
+      "zh": "记录步数"
+     },
+     {
+      "phrase": "awareness",
+      "zh": "意识"
+     },
+     {
+      "phrase": "check-up",
+      "zh": "体检"
+     },
+     {
+      "phrase": "a waste of money",
+      "zh": "浪费钱"
+     },
+     {
+      "phrase": "a long way to go",
+      "zh": "还有很长的路要走"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think it's mixed. Young people in cities are definitely more health-conscious than before — you see gyms everywhere, and many of my friends track their steps or watch what they eat. Health has almost become fashionable.",
+      "[But in smaller towns or among older generations, awareness is still quite low. Many people only think about their health when they get sick, and check-ups are often seen as a waste of money. So overall, I'd say we're moving in the right direction, but there's still a long way to go.]"
+     ],
+     "paragraphsZh": [
+      "我觉得情况不一。城市里的年轻人肯定比以前更注重健康了——到处都是健身房，我很多朋友会记录步数或注意饮食。健康几乎成了一种时尚。[但在小城镇或老一辈人中，意识仍然相当低。很多人只有生病时才想到健康，体检常常被视为浪费钱。所以总体上，我认为我们正朝着正确的方向前进，但还有很长的路要走。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "Do you think people in your country pay enough attention to their health?",
+   "topicKey": "p2-e4442e44"
+  },
+  {
+   "learning": {
+    "ideaNotes": [
+     {
+      "label": "预防为主",
+      "note": "prevention rather than treatment 对比；fixing small problems 表解决小问题",
+      "phrases": [
+       "prevention",
+       "wearable devices",
+       "track"
+      ],
+      "text": "more attention to prevention rather than treatment"
+     },
+     {
+      "label": "可穿戴设备",
+      "note": "as... get cheaper 表随着……越来越便宜；before they become serious 表在变严重之前",
+      "phrases": [
+       "wearable devices",
+       "heart rate"
+      ],
+      "text": "wearable devices get cheaper — track sleep, heart rate, activity every day"
+     },
+     {
+      "label": "心理健康",
+      "note": "become a bigger part of 表成为更重要的部分；as much as 表和……一样",
+      "phrases": [
+       "mental health",
+       "burnout",
+       "as much as"
+      ],
+      "text": "mental health will become a bigger part of the conversation"
+     }
+    ],
+    "keyPhrases": [
+     {
+      "phrase": "prevention",
+      "zh": "预防"
+     },
+     {
+      "phrase": "wearable devices",
+      "zh": "可穿戴设备"
+     },
+     {
+      "phrase": "track",
+      "zh": "追踪"
+     },
+     {
+      "phrase": "mental health",
+      "zh": "心理健康"
+     },
+     {
+      "phrase": "burnout",
+      "zh": "倦怠"
+     },
+     {
+      "phrase": "as much as",
+      "zh": "和……一样"
+     }
+    ],
+    "sampleAnswer": {
+     "paragraphs": [
+      "I think people will pay more attention to prevention rather than treatment. As wearable devices get cheaper, more people will track their sleep, heart rate, and activity every day, and they'll start fixing small problems before they become serious.",
+      "[Mental health will probably become a bigger part of the conversation, too. Younger generations already talk about stress and burnout much more openly, so I expect future attitudes to cover the mind as much as the body.]"
+     ],
+     "paragraphsZh": [
+      "我认为人们会更注重预防而非治疗。随着可穿戴设备越来越便宜，更多人会每天追踪睡眠、心率和活动量，并在小问题变得严重之前就着手解决。[心理健康可能也会成为讨论中更重要的部分。年轻一代已经更公开地谈论压力和倦怠，所以我预计未来的健康观念会像重视身体一样重视心理。]"
+     ],
+     "reviewStatus": "draft",
+     "source": {
+      "kind": "ai-draft",
+      "label": "AI 草稿，待人工审核"
+     },
+     "targetBandHint": null
+    }
+   },
+   "part": 3,
+   "text": "How do you think people's attitudes towards health will change in the future?",
+   "topicKey": "p2-e4442e44"
   }
  ]
 }
