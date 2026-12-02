@@ -59,6 +59,9 @@ jobs:
       - name: Audio performance tests
         run: npx tsx --test tests/audio-perf.test.ts
 
+      - name: Safari ASR detection tests
+        run: npx tsx --test tests/safari-asr.test.ts
+
       - name: Scoring rubric tests
         run: npx tsx --test tests/scoring-rubric.test.ts
 
