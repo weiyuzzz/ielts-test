@@ -13,9 +13,12 @@ import type { ExaminerGender } from "@/lib/avatar/models";
  * Everything is written straight to the DOM inside one requestAnimationFrame
  * loop: 60fps animation must not re-render React on every frame.
  *
- * Design: the examiner is a MIDDLE-AGED professional — mature hairline with
- * grey at the temples, subtle nasolabial lines, thin-frame glasses and a
- * formal suit. Serious, IELTS-examiner authority; not a cartoon student.
+ * Design: modern flat illustration — young, warm and friendly, still
+ * professional. Soft features, warm skin, natural chestnut hair, no wrinkles,
+ * no glasses. Female: shoulder-length hair with a side part, teal blouse with
+ * a delicate necklace. Male: neat textured crop, navy blazer with a slim
+ * terracotta tie. Gender differs in hair and outfit, not in face geometry,
+ * so the lip-sync / blink / brow animation reads identically on both.
  */
 interface Props {
   speaking: boolean;
@@ -132,16 +135,20 @@ export function ExaminerAvatar({ speaking, listening, preparing = false, name, g
       <svg viewBox="0 0 120 132" className="h-32 w-32 sm:h-36 sm:w-36" aria-hidden>
         <defs>
           <linearGradient id="ex-skin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f3cfab" />
-            <stop offset="100%" stopColor="#e7ab85" />
+            <stop offset="0%" stopColor="#f8d7b2" />
+            <stop offset="100%" stopColor="#eeb183" />
           </linearGradient>
           <linearGradient id="ex-suit" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#313e4e" />
-            <stop offset="100%" stopColor="#141b26" />
+            <stop offset="0%" stopColor="#2f4d6e" />
+            <stop offset="100%" stopColor="#1d3247" />
+          </linearGradient>
+          <linearGradient id="ex-blouse" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3d938a" />
+            <stop offset="100%" stopColor="#2a6f68" />
           </linearGradient>
           <linearGradient id="ex-hair" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#55483c" />
-            <stop offset="100%" stopColor="#38302a" />
+            <stop offset="0%" stopColor="#5e3d27" />
+            <stop offset="100%" stopColor="#3a2413" />
           </linearGradient>
           <radialGradient id="ex-bg" cx="0.5" cy="0.42" r="0.7">
             <stop offset="0%" stopColor="#eef1f6" />
@@ -155,25 +162,31 @@ export function ExaminerAvatar({ speaking, listening, preparing = false, name, g
         {/* speaking halo */}
         <circle ref={haloRef} cx="60" cy="58" r="34" fill="#6366f1" opacity="0" />
 
-        {/* ---- torso: formal suit, lapels, tie/blouse (breathes) ---- */}
+        {/* ---- torso: modern outfit (breathes) ---- */}
         <g ref={torsoRef}>
-          <path d="M22 132 C24 106 40 95 60 95 C80 95 96 106 98 132 Z" fill="url(#ex-suit)" />
-          {/* shirt V */}
-          <path d="M49 95 L60 113 L71 95 Z" fill="#f8fafc" />
-          {/* lapels */}
-          <path d="M49 95 L60 113 L51.5 117 L41.5 99 Z" fill="#1c2530" />
-          <path d="M71 95 L60 113 L68.5 117 L78.5 99 Z" fill="#1c2530" />
           {!female && (
             <>
-              <path d="M59.4 99 L60.6 99 L60.2 103 L61.6 116 L60 120 L58.4 116 L59.8 103 Z" fill="#5b2333" />
-              <path d="M58.9 99.5 h2.2 v2.2 h-2.2 Z" fill="#8c2b3f" />
+              {/* navy blazer */}
+              <path d="M22 132 C24 106 40 95 60 95 C80 95 96 106 98 132 Z" fill="url(#ex-suit)" />
+              {/* shirt V */}
+              <path d="M49 95 L60 113 L71 95 Z" fill="#f8fafc" />
+              {/* lapels */}
+              <path d="M49 95 L60 113 L51.5 117 L41.5 99 Z" fill="#16222f" />
+              <path d="M71 95 L60 113 L68.5 117 L78.5 99 Z" fill="#16222f" />
+              {/* slim terracotta tie */}
+              <path d="M59.5 99 L60.5 99 L60.2 103 L61.4 116 L60 120 L58.6 116 L59.8 103 Z" fill="#c96f4a" />
+              <path d="M59 99.5 h2 v2 h-2 Z" fill="#b25a38" />
             </>
           )}
           {female && (
             <>
-              {/* blouse collar line + small pearl */}
-              <path d="M53 96 L57 106 M67 96 L63 106" stroke="#d7dde8" strokeWidth="1.4" fill="none" />
-              <circle cx="60" cy="111" r="1.5" fill="#c7cfdd" />
+              {/* teal blouse */}
+              <path d="M22 132 C24 106 40 95 60 95 C80 95 96 106 98 132 Z" fill="url(#ex-blouse)" />
+              {/* scoop neckline */}
+              <path d="M50 95 Q60 106 70 95 L70 98.5 Q60 109.5 50 98.5 Z" fill="#eaf4f2" />
+              {/* delicate gold necklace */}
+              <path d="M51 101 Q60 108 69 101" stroke="#d9b36c" strokeWidth="1.1" fill="none" />
+              <circle cx="60" cy="107" r="1.3" fill="#d9b36c" />
             </>
           )}
         </g>
@@ -181,77 +194,77 @@ export function ExaminerAvatar({ speaking, listening, preparing = false, name, g
         {/* ---- hair BACK layer ---- */}
         {female && (
           <>
-            {/* chin-length bob behind the head */}
-            <path d="M31 52 C29 72 33 84 40 88 C38 78 37 66 38 58 C40 46 48 40 60 39 C72 40 80 46 82 58 C83 66 82 78 80 88 C87 84 91 72 89 52 C87 32 75 24 60 24 C45 24 33 32 31 52 Z" fill="url(#ex-hair)" />
-            {/* grey streaks */}
-            <path d="M34 46 C33 58 34 70 37 80" stroke="#8c8578" strokeWidth="1.4" fill="none" opacity="0.7" />
-            <path d="M86 46 C87 58 86 70 83 80" stroke="#8c8578" strokeWidth="1.4" fill="none" opacity="0.7" />
+            {/* shoulder-length hair with rounded ends */}
+            <path d="M30 54 C28 74 32 88 40 93 C38 82 37 68 38 58 C40 46 48 40 60 39 C72 40 80 46 82 58 C83 68 82 82 80 93 C88 88 92 74 90 54 C88 33 76 24 60 24 C44 24 32 33 30 54 Z" fill="url(#ex-hair)" />
+            {/* soft highlight strands */}
+            <path d="M40 44 C38 56 39 70 42 82" stroke="#8a5a34" strokeWidth="2" fill="none" opacity="0.5" />
+            <path d="M80 44 C82 56 81 70 78 82" stroke="#8a5a34" strokeWidth="2" fill="none" opacity="0.5" />
           </>
         )}
         {!female && (
           <>
-            {/* short sides + back (receding top) */}
-            <path d="M34 50 C34 40 38 33 44 30 C42 36 41 44 41 52 C41 62 43 70 46 76 C40 70 34 62 34 50 Z" fill="url(#ex-hair)" />
-            <path d="M86 50 C86 40 82 33 76 30 C78 36 79 44 79 52 C79 62 77 70 74 76 C80 70 86 62 86 50 Z" fill="url(#ex-hair)" />
-            {/* grey temples */}
-            <path d="M36 44 C35.5 50 36 56 37.5 61" stroke="#8c8578" strokeWidth="1.6" fill="none" opacity="0.75" />
-            <path d="M84 44 C84.5 50 84 56 82.5 61" stroke="#8c8578" strokeWidth="1.6" fill="none" opacity="0.75" />
+            {/* short back + sides, full hairline */}
+            <path d="M35 52 C35 40 40 32 48 29 C45 36 44 44 44 52 C44 62 45 70 48 75 C41 70 35 62 35 52 Z" fill="url(#ex-hair)" />
+            <path d="M85 52 C85 40 80 32 72 29 C75 36 76 44 76 52 C76 62 75 70 72 75 C79 70 85 62 85 52 Z" fill="url(#ex-hair)" />
           </>
         )}
 
         {/* ---- head group (animated) ---- */}
         <g ref={headRef}>
           {/* neck */}
-          <rect x="53" y="80" width="14" height="18" rx="6" fill="#e2a87f" />
+          <rect x="53" y="80" width="14" height="18" rx="6" fill="#e9ad81" />
           {/* ears */}
-          <circle cx="33" cy="60" r="5" fill="#eec099" />
-          <circle cx="87" cy="60" r="5" fill="#eec099" />
-          <circle cx="33" cy="60" r="2" fill="#dc9f76" />
-          <circle cx="87" cy="60" r="2" fill="#dc9f76" />
-          {/* head — slightly narrower/jawed for age */}
+          <circle cx="33" cy="60" r="5" fill="#f1c49c" />
+          <circle cx="87" cy="60" r="5" fill="#f1c49c" />
+          <circle cx="33" cy="60" r="2" fill="#dc9a70" />
+          <circle cx="87" cy="60" r="2" fill="#dc9a70" />
+          {/* head — soft, round, youthful */}
           <ellipse cx="60" cy="56" rx="25" ry="27.5" fill="url(#ex-skin)" />
 
-          {/* male: thin comb-over top, high forehead */}
+          {/* male: neat textured crop, full hairline */}
           {!female && (
-            <path d="M36 46 C36 34 46 28 60 28 C74 28 84 34 84 46 C84 41 78 36.5 70 35.6 C58 34.2 44 36 38 41 C36.5 43 36 44.5 36 46 Z" fill="url(#ex-hair)" />
+            <path d="M36 48 C35 34 46 27 60 27 C74 27 85 34 84 48 C83 41 78 36.5 70 35.5 C64 38.5 56 38.5 50 35.5 C42 36.5 37 41 36 48 Z" fill="url(#ex-hair)" />
           )}
-          {/* female: swept-back front hair */}
+          {/* female: side-parted fringe + face-framing strand */}
           {female && (
-            <path d="M33 48 C33 30 44 23 60 23 C76 23 87 30 87 48 C87 40 83 33 75 30 C67 34 54 37.5 45 36.5 C38 39 34 43 33 48 Z" fill="url(#ex-hair)" />
+            <>
+              <path d="M34 50 C33 32 44 23 60 23 C76 23 87 32 86 50 C86 42 82 35 74 32 C66 36 52 38 44 36 C38 38 35 43 34 50 Z" fill="url(#ex-hair)" />
+              <path d="M82 44 C85 54 84 66 80 74 C83 64 83 52 81 44 Z" fill="url(#ex-hair)" opacity="0.9" />
+            </>
           )}
 
-          {/* forehead crease (subtle age mark) */}
-          <path d="M50 36 q10 -2.4 20 0" stroke="#d69d74" strokeWidth="0.9" fill="none" opacity="0.6" />
+          {/* brows — soft, gently arched */}
+          {female ? (
+            <>
+              <path ref={browLRef} d="M45.5 45.5 q6 -2.6 11.5 -0.8" stroke="#4a3220" strokeWidth="2" strokeLinecap="round" fill="none" />
+              <path ref={browRRef} d="M63 44.7 q6 -1.8 11.5 0.6" stroke="#4a3220" strokeWidth="2" strokeLinecap="round" fill="none" />
+            </>
+          ) : (
+            <>
+              <path ref={browLRef} d="M45.5 45.8 q6 -1.6 11.5 -0.4" stroke="#3a2a1a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+              <path ref={browRRef} d="M63 45.4 q6 -1.2 11.5 0.4" stroke="#3a2a1a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            </>
+          )}
 
-          {/* brows — firmer, straighter */}
-          <path ref={browLRef} d="M45.5 45.5 q6 -2.2 11.5 -0.8" stroke="#4a3d31" strokeWidth="2.3" strokeLinecap="round" fill="none" />
-          <path ref={browRRef} d="M63 44.7 q6 -1.6 11.5 0.8" stroke="#4a3d31" strokeWidth="2.3" strokeLinecap="round" fill="none" />
-
-          {/* eyes */}
-          <ellipse ref={eyeLRef} cx="51" cy="55" rx="4.2" ry="2.4" fill="#ffffff" stroke="#92765a" strokeWidth="0.8" />
-          <ellipse ref={eyeRRef} cx="69" cy="55" rx="4.2" ry="2.4" fill="#ffffff" stroke="#92765a" strokeWidth="0.8" />
+          {/* eyes — slightly larger, friendly */}
+          <ellipse ref={eyeLRef} cx="51" cy="55" rx="4.5" ry="2.4" fill="#ffffff" stroke="#a9805e" strokeWidth="0.8" />
+          <ellipse ref={eyeRRef} cx="69" cy="55" rx="4.5" ry="2.4" fill="#ffffff" stroke="#a9805e" strokeWidth="0.8" />
           <circle ref={pupilLRef} cx="51.5" cy="55" r="1.7" fill="#39322c" />
           <circle ref={pupilRRef} cx="68.5" cy="55" r="1.7" fill="#39322c" />
-          <circle cx="50.8" cy="54.4" r="0.55" fill="#ffffff" />
-          <circle cx="67.8" cy="54.4" r="0.55" fill="#ffffff" />
-
-          {/* thin examiner glasses */}
-          <ellipse cx="51" cy="55" rx="6" ry="4.5" fill="none" stroke="#3c4655" strokeWidth="1" opacity="0.9" />
-          <ellipse cx="69" cy="55" rx="6" ry="4.5" fill="none" stroke="#3c4655" strokeWidth="1" opacity="0.9" />
-          <path d="M57 54.4 q3 -1.5 6 0" stroke="#3c4655" strokeWidth="1" fill="none" opacity="0.9" />
+          <circle cx="50.8" cy="54.4" r="0.6" fill="#ffffff" />
+          <circle cx="67.8" cy="54.4" r="0.6" fill="#ffffff" />
 
           {/* nose */}
-          <path d="M60 58.5 q-2 5 1 6.5" stroke="#cf9a72" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+          <path d="M60 58.5 q-2 5 1 6.5" stroke="#d69a6e" strokeWidth="1.3" strokeLinecap="round" fill="none" />
+
+          {/* soft blush */}
+          <ellipse cx="44.5" cy="65.5" rx="4.2" ry="2.6" fill="#f0a080" opacity="0.4" />
+          <ellipse cx="75.5" cy="65.5" rx="4.2" ry="2.6" fill="#f0a080" opacity="0.4" />
 
           {/* mouth: outer lips + inner cavity + tongue */}
-          <ellipse ref={mouthRef} cx="60" cy="72.5" rx="6.2" ry="0.8" fill="#a44e5c" />
-          <ellipse ref={mouthOpenRef} cx="60" cy="72.5" rx="4.4" ry="0.8" fill="#571c29" />
-          <ellipse ref={tongueRef} cx="60" cy="74.4" rx="2.8" ry="1.3" fill="#d8758a" opacity="0" />
-          {/* nasolabial lines (subtle age mark) */}
-          <path d="M53.5 69.5 q-2.4 3.2 -1.4 6.2" stroke="#c6946e" strokeWidth="0.9" fill="none" opacity="0.55" />
-          <path d="M66.5 69.5 q2.4 3.2 1.4 6.2" stroke="#c6946e" strokeWidth="0.9" fill="none" opacity="0.55" />
-          {/* resting professional line */}
-          <path d="M54.5 71.5 q5.5 1.2 11 0" stroke="#8c4a56" strokeWidth="1" strokeLinecap="round" fill="none" opacity="0.6" />
+          <ellipse ref={mouthRef} cx="60" cy="72.5" rx="6.2" ry="0.8" fill="#b0525f" />
+          <ellipse ref={mouthOpenRef} cx="60" cy="72.5" rx="4.4" ry="0.8" fill="#5f2430" />
+          <ellipse ref={tongueRef} cx="60" cy="74.4" rx="2.8" ry="1.3" fill="#e07f92" opacity="0" />
         </g>
 
         {/* collar */}
