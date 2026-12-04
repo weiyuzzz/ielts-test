@@ -19,6 +19,7 @@ import {
   outcomeOf, TERMINAL_STATES, playbackLooksTruncated,
 } from "../src/lib/audio/audio-lifecycle";
 import { AudioMetrics, METRIC_NAMES } from "../src/lib/audio/metrics";
+import { prepareEnvelopeFor, routedElementRms } from "../src/lib/audio/examiner-envelope";
 import {
   getClip, putClip, ttsCacheKey, withInflightPriority, pendingClip,
   activeJobPriority, cancelPrefetchJob,
@@ -511,6 +512,20 @@ test("playbackLooksTruncated: only a short, normally-ended line is replayed", ()
   // Unknown duration or unknown consumed time: cannot judge, do not replay.
   assert.equal(playbackLooksTruncated({ status: "ended", playedMs: 100 }), false);
   assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 8000 }), false);
+  // A line that STARTED mid-way lost its opening words even though the clock
+  // ran to the end — the seek-back evidence (startOffsetMs) catches it.
+  assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 8000, playedMs: 7950, startOffsetMs: 400 }), true);
+  // Boundary is strict: exactly 250 ms is not a truncation.
+  assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 8000, playedMs: 7950, startOffsetMs: 250 }), false);
+  assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 8000, playedMs: 7950, startOffsetMs: 251 }), true);
+  // The offset rule is not duration-gated: it is measured from the element
+  // clock, not from a noisy short-clip duration.
+  assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 900, playedMs: 800, startOffsetMs: 400 }), true);
+  assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 8000, playedMs: 7950, startOffsetMs: 0 }), false);
+  // A line that played (near-)silently from the start: the clock ran, no
+  // sound came out — the silence probe catches it, but only for ended lines.
+  assert.equal(playbackLooksTruncated({ status: "ended", durationMs: 8000, playedMs: 7950, silentStartMs: 1000 }), true);
+  assert.equal(playbackLooksTruncated({ status: "failed", durationMs: 8000, playedMs: 7950, silentStartMs: 1000 }), false);
 });
 
 test("outcomeOf carries the media measurements the truncation check needs", () => {
@@ -519,11 +534,66 @@ test("outcomeOf carries the media measurements the truncation check needs", () =
   assert.equal(o.playedMs, 3000);
   assert.equal(o.startOffsetMs, 0);
   assert.equal(playbackLooksTruncated(o), true);
+  // The silence probe's marker travels the same way, and is omitted when unset.
+  const silent = outcomeOf("ended", "cache-hit", { durationMs: 8000, playedMs: 7950, silentStartMs: 1000 });
+  assert.equal(silent.silentStartMs, 1000);
+  assert.equal(playbackLooksTruncated(silent), true);
   // Fields are omitted entirely when unknown — never fabricated as 0.
   const bare = outcomeOf("ended", "cache-hit");
   assert.equal("durationMs" in bare, false);
   assert.equal("playedMs" in bare, false);
   assert.equal("startOffsetMs" in bare, false);
+  assert.equal("silentStartMs" in bare, false);
+});
+
+// ============================================================ envelope prepare-before-play
+test("envelope: prepareEnvelopeFor only routes while the context runs; a skipped element is never routed", () => {
+  // Fake Web Audio — the real AudioContext does not exist in Node.
+  class FakeAudioContext {
+    state = "running";
+    destination: Record<string, unknown> = {};
+    private analyser = {
+      fftSize: 1024,
+      smoothingTimeConstant: 0.6,
+      connect() {},
+      getFloatTimeDomainData(arr: Float32Array) { arr.fill(0.1); },
+    };
+    createAnalyser() { return this.analyser; }
+    createMediaElementSource(_el: unknown) { return { connect() {} }; }
+    resume() { this.state = "running"; return Promise.resolve(); }
+  }
+  const fakeCtx = new FakeAudioContext();
+  (globalThis as unknown as { window: unknown }).window = {
+    AudioContext: (function () { return fakeCtx; }) as unknown as typeof AudioContext,
+  };
+  const el = (tag: string) => ({ tag }) as unknown as HTMLAudioElement;
+
+  // Context running: the element is routed (a later stall reports 0, not -1).
+  const first = el("first");
+  prepareEnvelopeFor(first);
+  fakeCtx.state = "interrupted";
+  assert.equal(routedElementRms(first), 0, "routed element in a stalled graph reads as silence, not 'no data'");
+  fakeCtx.state = "running";
+
+  // Context suspended at prepare time: the element is skipped for its whole
+  // lifetime — even after the context recovers, it is never routed.
+  const second = el("second");
+  fakeCtx.state = "suspended";
+  prepareEnvelopeFor(second);
+  fakeCtx.state = "running";
+  assert.equal(routedElementRms(second), -1, "skipped element is never routed");
+
+  // WebKit "interrupted" counts as stalled at prepare time, same as suspended.
+  const third = el("third");
+  fakeCtx.state = "interrupted";
+  prepareEnvelopeFor(third);
+  fakeCtx.state = "running";
+  assert.equal(routedElementRms(third), -1, "interrupted context also skips the element");
+
+  // Preparing the same element twice is a no-op; the first routing stands.
+  prepareEnvelopeFor(first);
+  fakeCtx.state = "suspended";
+  assert.equal(routedElementRms(first), 0);
 });
 
 // ============================================================ explicit limits
@@ -537,7 +607,9 @@ test("BROWSER-ONLY: real audio playback / mic capture / worklet rendering are NO
     "AudioWorklet PCM rendering on the audio thread",
     "speechSynthesis fallback voice quality / iOS unlock gesture",
     "Safari Range requests on preset questionAudioUrl",
+    "seek-back verification: Safari silently ignoring a seek on a buffering <audio>",
+    "silence probe: analyser RMS ~0 while a routed element plays (needs the avatar RAF loop)",
   ];
-  assert.equal(unverifiable.length, 6);
+  assert.equal(unverifiable.length, 8);
   console.log("  [BROWSER-ONLY] " + unverifiable.join(" | "));
 });
