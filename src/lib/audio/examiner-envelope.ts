@@ -19,7 +19,12 @@ let ctx: AudioContext | null = null;
 let analyser: AnalyserNode | null = null;
 let samples: Float32Array<ArrayBuffer> | null = null;
 const sources = new WeakMap<HTMLAudioElement, MediaElementAudioSourceNode>();
-let disabled = false;
+// EXPERIMENT (control test for the Part 1 intro->question silent-start bug):
+// envelope meter disabled so the <audio> element is NEVER routed through
+// the AudioContext. The mouth falls back to syllable-paced movement and the
+// audio plays untouched. If the first question plays fully on this branch,
+// the MediaElementSource takeover is confirmed as the cause. DO NOT MERGE.
+let disabled = true;
 
 function ensureContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
