@@ -7,6 +7,13 @@ import type { NextConfig } from "next";
  * scripts — so a strict CSP is safe. `unsafe-inline` on scripts/styles is
  * what Next.js itself needs for its inlined bootstrap; `unsafe-eval` is
  * added only in development (Next HMR), never in production.
+ *
+ * `connect-src` must also allow `blob:`: GLTFLoader decodes the textures
+ * embedded in a GLB through ImageBitmapLoader, which FETCHes an in-memory
+ * blob: URL. With only `'self'` every texture is blocked, materials fall
+ * back to untextured MeshStandardMaterial and the examiner renders as a
+ * grey clay model. Allowing blob: here grants no network access — those
+ * URLs can only be created from data already on this origin.
  */
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -17,7 +24,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "media-src 'self' blob: data:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' blob: data:",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
