@@ -8,7 +8,8 @@
  * setup screen queues the whole script at BACKGROUND/LOW priority; the line
  * being played is promoted to CURRENT and the next question to NEXT. A live
  * playback NEVER waits behind a background POST warm-up — it goes straight to
- * the progressive GET stream, which the server no longer blocks on prefetch.
+ * the buffered POST fallback. The progressive GET stream is deliberately NOT
+ * used: the engine's chunked streaming drops leading chunks on long lines.
  *
  * Playback has an explicit lifecycle (./audio-lifecycle.ts): loading → ready →
  * playing → ended | interrupted | failed. An abort is NOT a completed play and
@@ -18,6 +19,7 @@
 import { TtsScheduler, TTS_PRIORITY, ttsTaskKey, type TtsPriority, type TtsTaskSnapshot } from "./tts-scheduler";
 import { SPEECH_ACTS, type ExaminerSpeechAct } from "@/lib/speaking/speech-act";
 import { AudioLifecycle, PlaybackGuard, classifyAudioFailure, outcomeOf, type PlaybackOutcome } from "./audio-lifecycle";
+import { prepareEnvelopeFor, routedElementRms } from "./examiner-envelope";
 import { audioMetrics, installDevTrace, type AudioSource } from "./metrics";
 import { lipSync, type PlaybackMode } from "@/lib/lipsync/controller";
 import type { WordSpan } from "@/lib/lipsync/types";
@@ -222,12 +224,6 @@ export function configureTtsIdentity(model?: string | null, format?: string | nu
 
 export const keyOf = (text: string, voice: string, act: ExaminerSpeechAct = "question", profile?: string) =>
   ttsTaskKey({ text, voice, model: ttsModel, format: ttsFormat, act, profile: profile ?? "" });
-const ttsStreamUrl = (text: string, voice: string, act: ExaminerSpeechAct, profile?: string) => {
-  const q = new URLSearchParams({ text, voice, act });
-  if (profile) q.set("profile", profile);
-  return `/api/tts?${q.toString()}`;
-};
-
 let liveAudio: HTMLAudioElement | null = null;
 /** The clip currently on the air — eviction must never tear it down. */
 let liveClip: Clip | null = null;
@@ -426,8 +422,17 @@ function bindAudio(
     let done = false;
     let started = false;
     let startAt = 0;
+    /** First non-zero playback position observed (ms). Stays on the outcome so
+     *  the caller can replay a line whose opening was skipped — and is cleared
+     *  again when the seek-back is verified to have landed. */
+    let startOffsetMs = 0;
+    /** Milliseconds into the line when the silence probe fired (undefined when
+     *  the line was audible, or when there was no analyser signal to read). */
+    let silentStartMs: number | undefined;
+    /** Silence-probe timers; cleared in finish() so a settled line never fires. */
+    let silenceTimers: ReturnType<typeof setTimeout>[] = [];
     const t0 = performance.now();
-    const measured = (extra: { startOffsetMs?: number }) => {
+    const measured = (extra: { startOffsetMs?: number; silentStartMs?: number }) => {
       let durationMs: number | undefined;
       let playedMs: number | undefined;
       try {
@@ -441,8 +446,13 @@ function bindAudio(
       done = true;
       // Measure BEFORE pausing: a paused element keeps its position, but reading
       // after teardown can race with the media pipeline.
-      const m = measured({});
+      const m = measured({
+        ...(startOffsetMs > 0 ? { startOffsetMs } : {}),
+        ...(silentStartMs !== undefined ? { silentStartMs } : {}),
+      });
       clearTimeout(watchdog);
+      for (const t of silenceTimers) clearTimeout(t);
+      silenceTimers = [];
       try { audio.pause(); } catch { /* ignore */ }
       audio.onended = null;
       audio.onerror = null;
@@ -458,6 +468,75 @@ function bindAudio(
     const onAbort = () => finish("interrupted", { aborted: true });
     const watchdog = setTimeout(() => { if (!started) finish("failed", { aborted: signal?.aborted }); }, 15000);
 
+    /** Next animation frame, with a timer fallback for non-browser runtimes. */
+    const nextFrame = (fn: () => void) => {
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(fn);
+      else setTimeout(fn, 16);
+    };
+
+    /**
+     * A seek issued while the element is still buffering can be silently
+     * ignored (Safari): the position never moves, no error is thrown, and the
+     * line plays from mid-way. Read the position back on the next frame; if it
+     * did not land, retry once via pause → seek → play. When the seek is
+     * verified to have landed, the recorded offset is cleared — the opening
+     * was recovered. A second failure leaves the measured offset on the
+     * outcome, so the caller replays the line from the start.
+     */
+    const verifySeekBack = (retried = false, checks = 0) => {
+      nextFrame(() => {
+        if (done) return;
+        let pos = 0;
+        let seeking = false;
+        try { pos = audio.currentTime; seeking = audio.seeking; } catch { /* ignore */ }
+        // The seek is still in flight: wait for it instead of concluding it failed.
+        if (seeking && checks < 30) { verifySeekBack(retried, checks + 1); return; }
+        if (pos <= 0.25) { startOffsetMs = 0; return; } // seek landed; opening recovered
+        if (!retried) {
+          try { audio.pause(); audio.currentTime = 0; } catch { /* ignore */ }
+          void audio.play().catch(() => { /* onerror/onended settles the outcome */ });
+          verifySeekBack(true);
+          return;
+        }
+        startOffsetMs = Math.round(pos * 1000);
+        audioMetrics.record("playback_start_offset_ms", startOffsetMs, source, "seek-back failed twice, marking truncated");
+      });
+    };
+
+    /**
+     * Silence probe: the one detector for "the clock runs but no sound comes
+     * out". Samples the lip-sync analyser RMS over the first second of
+     * playback; if the element is playing yet every valid sample is ~silence,
+     * the line is marked (silentStartMs) so the caller replays it once. The
+     * probe abstains whenever there is no analyser signal to read (element
+     * never routed, avatar not sampling) — no data is not evidence of silence.
+     * Speech RMS sits around 0.02–0.15, so 0.005 is well below any real voice.
+     */
+    const startSilenceProbe = () => {
+      const startWall = performance.now();
+      let samples = 0;
+      let silentSamples = 0;
+      const tick = () => {
+        if (done) return;
+        const elapsed = performance.now() - startWall;
+        if (elapsed >= 1000) {
+          if (samples > 0 && silentSamples === samples && !audio.paused && !audio.ended) {
+            silentStartMs = Math.round(elapsed);
+            audioMetrics.record("playback_silent_start_ms", silentStartMs, source, "playing but analyser RMS ~0 for the first second");
+          }
+          return;
+        }
+        let rms = -1;
+        try { rms = routedElementRms(audio); } catch { /* ignore */ }
+        if (rms >= 0) {
+          samples++;
+          if (rms < 0.005) silentSamples++;
+        }
+        silenceTimers.push(setTimeout(tick, 250));
+      };
+      silenceTimers.push(setTimeout(tick, 250));
+    };
+
     audio.onplaying = () => {
       if (started) return;
       started = true;
@@ -467,10 +546,13 @@ function bindAudio(
       // silently drop the opening words — the exact "only the second half was
       // spoken" symptom. Pull it back to the start and record the evidence.
       if (startAt > 0.25) {
-        audioMetrics.record("playback_start_offset_ms", startAt * 1000, source, "started mid-line, seeking back");
+        startOffsetMs = Math.round(startAt * 1000);
+        audioMetrics.record("playback_start_offset_ms", startOffsetMs, source, "started mid-line, seeking back");
         try { audio.currentTime = 0; } catch { /* ignore */ }
         startAt = 0;
+        verifySeekBack();
       }
+      startSilenceProbe();
       lifecycle.send("PLAY");
       // Sound is actually coming out now: the viseme track follows THIS element's clock.
       lipSync.begin({ mode: lipsync.mode, text: lipsync.text, element: audio, wordAnchors: lipsync.words });
@@ -502,19 +584,14 @@ function playClip(clip: Clip, signal?: AbortSignal): Promise<PlaybackOutcome> {
   lifecycle.send("READY");
   lifecycle.subscribe((s, prev) => audioMetrics.recordState("tts-clip", s, prev));
   try { audio.currentTime = 0; } catch { /* not seekable yet */ }
+  // Route the element through the lip-sync analyser BEFORE it starts playing,
+  // and only while the context is already running — routing a playing element
+  // into a stalled graph silences it (Part 1 intro→question bug). When the
+  // context is not running the element simply stays unrouted and plays
+  // directly; the mouth falls back to the syllable-paced track.
+  prepareEnvelopeFor(audio);
   return bindAudio(audio, signal, lifecycle, "cache-hit", { mode: "clip", text: clip.text ?? "", words: clip.words })
     .finally(() => { if (liveClip === clip) liveClip = null; });
-}
-
-/** Progressive playback: audio starts at the first sentence the engine produces. */
-function playStream(text: string, voice: string, act: ExaminerSpeechAct, profile: string | undefined, signal?: AbortSignal): Promise<PlaybackOutcome> {
-  const audio = new Audio(ttsStreamUrl(text, voice, act, profile));
-  audio.preload = "auto";
-  liveAudio = audio;
-  const lifecycle = new AudioLifecycle("tts-stream");
-  lifecycle.send("LOAD");
-  lifecycle.subscribe((s, prev) => audioMetrics.recordState("tts-stream", s, prev));
-  return bindAudio(audio, signal, lifecycle, "stream", { mode: "stream", text });
 }
 
 /** Pre-recorded bank audio, played through the SAME single-owner guard. */
@@ -530,6 +607,7 @@ export function speakPreset(url: string, signal?: AbortSignal, text?: string): P
   lifecycle.send("LOAD");
   lifecycle.send("READY");
   lifecycle.subscribe((s, prev) => audioMetrics.recordState("preset", s, prev));
+  prepareEnvelopeFor(audio); // same rule as playClip: route before play, only while running
   return bindAudio(audio, signal, lifecycle, "preset", { mode: "preset", text: text ?? "" }).then((o) => {
     guard.finish(begun.generation, key);
     return o;

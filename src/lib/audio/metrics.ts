@@ -32,6 +32,9 @@ export const METRIC_NAMES = [
   "playback_start_offset_ms",
   /** 0/1 sample: a line reported "ended" after less than its real length (and was replayed). */
   "playback_truncated",
+  /** Milliseconds into a line when the silence probe fired: the element was
+   *  playing but the analyser RMS stayed ~0 through the first second. */
+  "playback_silent_start_ms",
   /** 0/1 sample per play-time cache hit (rate over cache-hit/cache-miss). */
   "audio_cache_hit",
   /** GLB load duration measured on the real 3D pipeline. */

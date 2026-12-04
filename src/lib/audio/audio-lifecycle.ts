@@ -1,10 +1,12 @@
 /**
  * Explicit audio lifecycle for examiner playback.
  *
- * Previously `speak()` collapsed every non-success into `ok:false`, and
- * `playStream()` even reported a truncated stream as a completed play. That
- * made "interrupted", "failed" and "ended" indistinguishable, so an aborted or
- * broken examiner voice could still advance the exam.
+ * Previously `speak()` collapsed every non-success into `ok:false`, and the
+ * old progressive-stream path even reported a truncated stream as a completed
+ * play (that path has since been removed: streaming dropped leading chunks on
+ * long lines). That made "interrupted", "failed" and "ended"
+ * indistinguishable, so an aborted or broken examiner voice could still
+ * advance the exam.
  *
  * This module is pure and DOM-free so the transitions are unit-testable; the
  * real <audio>/speechSynthesis driver lives in speech.ts.
@@ -67,12 +69,18 @@ export interface PlaybackOutcome {
   playedMs?: number;
   /** First non-zero playback position observed — non-zero means the start was skipped. */
   startOffsetMs?: number;
+  /** The line played but (near-)silently from the start: milliseconds into the
+   *  line when the silence probe fired. Set by the playback silence probe in
+   *  speech.ts when the element is playing yet the analyser RMS stays ~0
+   *  through the first second — the "clock runs, no sound comes out" failure
+   *  the plain played/duration check cannot see. */
+  silentStartMs?: number;
 }
 
 export const outcomeOf = (
   status: PlaybackOutcomeStatus,
   via: string,
-  opts: { partial?: boolean; aborted?: boolean; durationMs?: number; playedMs?: number; startOffsetMs?: number } = {},
+  opts: { partial?: boolean; aborted?: boolean; durationMs?: number; playedMs?: number; startOffsetMs?: number; silentStartMs?: number } = {},
 ): PlaybackOutcome => ({
   status,
   via,
@@ -81,6 +89,7 @@ export const outcomeOf = (
   ...(opts.durationMs !== undefined ? { durationMs: opts.durationMs } : {}),
   ...(opts.playedMs !== undefined ? { playedMs: opts.playedMs } : {}),
   ...(opts.startOffsetMs !== undefined ? { startOffsetMs: opts.startOffsetMs } : {}),
+  ...(opts.silentStartMs !== undefined ? { silentStartMs: opts.silentStartMs } : {}),
 });
 
 /**
@@ -91,14 +100,26 @@ export const outcomeOf = (
  * The caller replays such a line once from the start instead of advancing on a
  * half-heard question.
  *
+ * Three shapes count as truncated, all of which report status "ended" with a
+ * clock that ran (nearly) to the end:
+ *  - playedMs < 60% of durationMs (the original stall check);
+ *  - startOffsetMs > 250: playback began mid-line (or the seek-back failed),
+ *    so the opening words were skipped even though the clock ran to the end;
+ *  - silentStartMs is set: the line played but (near-)silently from the start
+ *    — the lip-sync analyser saw ~0 RMS while the element was playing.
+ *
  * Deliberately conservative: a short clip (< 1.5 s) reports noisy durations, and
- * anything actually consumed past 60% is treated as "the user heard it".
+ * anything actually consumed past 60% is treated as "the user heard it". The
+ * start-offset and silence rules are NOT duration-gated: they are measured
+ * from the element clock / analyser directly, not from a noisy duration.
  */
 export function playbackLooksTruncated(
-  o: Pick<PlaybackOutcome, "status" | "durationMs" | "playedMs">,
+  o: Pick<PlaybackOutcome, "status" | "durationMs" | "playedMs" | "startOffsetMs" | "silentStartMs">,
   threshold = 0.6,
 ): boolean {
   if (o.status !== "ended") return false;
+  if ((o.startOffsetMs ?? 0) > 250) return true;
+  if (o.silentStartMs !== undefined) return true;
   const duration = o.durationMs ?? 0;
   const played = o.playedMs;
   if (!(duration > 1500) || played === undefined) return false;
